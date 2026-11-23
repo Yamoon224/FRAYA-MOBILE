@@ -6,6 +6,7 @@ import '../utils/logger.dart';
 import 'geocoding_service.dart';
 import 'maps_usage_tracker.dart';
 import 'place_address_enrichment_service.dart';
+import 'osm_places_service.dart' show isOsmPlaceId;
 import 'places_api_new_client.dart';
 import 'places_autocomplete_memory_cache.dart';
 import 'places_cache_service.dart';
@@ -262,6 +263,10 @@ class PlacesService {
 
     final cached = _cacheService.readDetails(placeId);
     if (cached != null) return cached;
+
+    // Lieu OpenStreetMap : Google ne le connaît pas, il ne sert à rien (et coûterait) de le lui demander.
+    // Ses coordonnées voyagent avec la suggestion (`localDetails`).
+    if (isOsmPlaceId(placeId)) return null;
 
     try {
       final client = _newApi;

@@ -144,6 +144,9 @@ Future<List<RideCategory>> rideCategories(Ref ref) async {
 bool _isBackendPricingPlaceId(String placeId) {
   final value = placeId.trim();
   if (value.isEmpty) return false;
+  // Lieux OpenStreetMap et points posés sur la carte : le serveur utilise les coordonnées envoyées avec
+  // la demande (destinationLat/Lng) et ne les redemande pas à Google.
+  if (value.startsWith('osm:') || value.startsWith('manual_map_')) return true;
   return !value.startsWith('manual_') &&
       !value.startsWith('manual_map_') &&
       !value.startsWith('landmark_');

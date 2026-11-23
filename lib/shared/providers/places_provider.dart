@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../core/services/address_formatter_service.dart';
+import '../../core/services/osm_places_service.dart';
 import '../../core/services/places_service.dart';
 import '../../core/data/ci_popular_places.dart';
 import '../../core/services/popular_destinations_store.dart';
@@ -143,6 +144,28 @@ Stream<List<PlaceSuggestion>> placeSuggestions(Ref ref) async* {
   }
   if (!ref.mounted || cancelToken.isCancelled) return;
 
+  // Avant Google : la recherche OpenStreetMap du serveur (gratuite). Si elle suffit, Google n'est pas appelé.
+  var withOsm = localWithDistance;
+  if (!_looksLikeNumberedAddress(normalizedQuery)) {
+    final osmResults = await ref
+        .read(osmPlacesServiceProvider)
+        .search(
+          normalizedQuery,
+          originLat: position?.latitude,
+          originLng: position?.longitude,
+          cancelToken: cancelToken,
+        );
+    if (!ref.mounted || cancelToken.isCancelled) return;
+    if (osmResults.isNotEmpty) {
+      withOsm = mergePlaceSuggestions(localWithDistance, osmResults);
+      if (!samePlaceSuggestionList(localWithDistance, withOsm)) yield withOsm;
+      if (strongLocalMatchCount(withOsm, normalizedQuery) >=
+          osmSufficientCount) {
+        return;
+      }
+    }
+  }
+
   final service = ref.read(placesServiceProvider);
   final remoteResults = await service.getAutocompleteSuggestions(
     normalizedQuery,
@@ -150,15 +173,27 @@ Stream<List<PlaceSuggestion>> placeSuggestions(Ref ref) async* {
     originLng: position?.longitude,
     cancelToken: cancelToken,
   );
-  final merged = mergePlaceSuggestions(localWithDistance, remoteResults);
-  if (localWithDistance.isEmpty ||
-      !samePlaceSuggestionList(localWithDistance, merged)) {
+  final merged = mergePlaceSuggestions(withOsm, remoteResults);
+  if (withOsm.isEmpty || !samePlaceSuggestionList(withOsm, merged)) {
     yield merged;
   }
 }
 
 /// Nombre de résultats locaux à partir duquel on n'interroge pas Google.
 const localSufficientCount = 3;
+
+/// Nombre de résultats OpenStreetMap dont le NOM correspond à la saisie à partir duquel Google n'est pas
+/// appelé. Prudent au départ : à baisser à 1 si les chiffres de la page maps-usage le permettent.
+const osmSufficientCount = 2;
+
+final osmPlacesServiceProvider = Provider<OsmPlacesService>(
+  (ref) => OsmPlacesService(),
+);
+
+/// « 479 rue Docteur Soltié » : l'adressage numéroté d'Abidjan est connu de Google et quasi absent
+/// d'OpenStreetMap (comparaison sur 188 adresses réelles). Ces saisies vont directement à Google.
+bool _looksLikeNumberedAddress(String query) =>
+    RegExp(r'^\d+\s*[a-zA-Zéèêàâîôûç]').hasMatch(query);
 
 List<PlaceSuggestion> _withPopularPlaces(
   List<PlaceSuggestion> local,

@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'address_formatter_service.dart';
 import 'maps_usage_tracker.dart';
+import '../../data/sources/api_client.dart';
 import '../../data/sources/local_storage.dart';
 import '../utils/logger.dart';
 
@@ -18,13 +19,18 @@ class GeocodingService {
     AddressFormatterService? addressFormatter,
     LocalStorage? storage,
     DateTime Function()? now,
-  }) : _dio = dio ?? createGoogleDio(),
+    Dio? backendDio,
+  }) : _backendDio = backendDio,
+       _dio = dio ?? createGoogleDio(),
        _addressFormatter = addressFormatter ?? const AddressFormatterService(),
        _storage = storage ?? LocalStorage.instance,
        _now = now ?? DateTime.now;
 
   final LocalStorage _storage;
   final DateTime Function() _now;
+
+  /// Client du serveur Fraya (OpenStreetMap, gratuit). Par défaut : le client API de l'application.
+  final Dio? _backendDio;
 
   /// Un même endroit (arrondi à ~11 m) n'est géocodé qu'une fois par semaine :
   /// chaque appel Geocoding est facturé, et une adresse de rue ne change pas.
@@ -135,6 +141,51 @@ class GeocodingService {
   }
 
   Future<(AddressParts?, String)> _fetchAddressWithPlaceId(
+    double lat,
+    double lng,
+  ) async {
+    // Le serveur répond avec OpenStreetMap (gratuit) et ne passe par Google qu'en repli :
+    // l'application n'appelle plus Google directement tant que le serveur répond.
+    final viaBackend = await _fetchFromBackend(lat, lng);
+    if (viaBackend != null) return (viaBackend, '');
+    return _fetchFromGoogle(lat, lng);
+  }
+
+  Future<AddressParts?> _fetchFromBackend(double lat, double lng) async {
+    try {
+      final dio = _backendDio ?? ApiClient.instance.dio;
+      final response = await dio.get(
+        '/rides/maps/reverse-geocode',
+        queryParameters: {'lat': lat, 'lng': lng},
+      );
+      if (response.statusCode != 200) return null;
+      var body = response.data;
+      // Réponse parfois enveloppée : { data: {...} }.
+      for (
+        var depth = 0;
+        depth < 2 && body is Map && body['data'] is Map;
+        depth++
+      ) {
+        body = body['data'];
+      }
+      if (body is! Map) return null;
+      // Coordonnées brutes : le serveur n'a trouvé aucune adresse, ce n'est pas un résultat.
+      if (body['source'] == 'coordinates') return null;
+      final parts = _addressFormatter.fromComponents(
+        street: (body['street'] ?? '').toString(),
+        quarter: (body['quarter'] ?? '').toString(),
+        commune: (body['commune'] ?? '').toString(),
+        raw: (body['formatted'] ?? '').toString(),
+      );
+      if (parts.streetOrQuarter.isEmpty && parts.commune.isEmpty) return null;
+      return parts;
+    } catch (_) {
+      // Serveur injoignable, version sans cet endpoint, session expirée : repli Google.
+      return null;
+    }
+  }
+
+  Future<(AddressParts?, String)> _fetchFromGoogle(
     double lat,
     double lng,
   ) async {

@@ -4,9 +4,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fraya_mobile/core/services/geocoding_service.dart';
 
 class _FakeDio implements Dio {
-  _FakeDio(this._payload);
+  _FakeDio(this._payload, {this.fail = false});
 
   final Map<String, dynamic> _payload;
+  final bool fail;
+  int calls = 0;
 
   @override
   Future<Response<T>> get<T>(
@@ -17,6 +19,8 @@ class _FakeDio implements Dio {
     Options? options,
     ProgressCallback? onReceiveProgress,
   }) async {
+    calls++;
+    if (fail) throw DioException(requestOptions: RequestOptions(path: path));
     return Response<T>(
       data: _payload as T,
       statusCode: 200,
@@ -113,5 +117,101 @@ void main() {
     final result = await GeocodingService(dio: dio).reverseGeocode(5.3, -3.9);
 
     expect(result['formatted'], 'Avenue Aka, Cocody');
+  });
+
+  group('via le serveur (OpenStreetMap)', () {
+    final googleResult = <String, dynamic>{
+      'status': 'OK',
+      'results': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'types': <String>['route'],
+          'formatted_address': 'Avenue Aka, Cocody, Abidjan',
+          'address_components': <Map<String, dynamic>>[
+            <String, dynamic>{
+              'long_name': 'Avenue Aka',
+              'types': <String>['route'],
+            },
+            <String, dynamic>{
+              'long_name': 'Cocody',
+              'types': <String>['sublocality_level_1'],
+            },
+          ],
+        },
+      ],
+    };
+
+    test("utilise le serveur et n'appelle pas Google", () async {
+      final google = _FakeDio(googleResult);
+      final backend = _FakeDio(<String, dynamic>{
+        'formatted': '60 Rue Alexise Gogoua, Saint-Michel, Adjamé',
+        'street': '60 Rue Alexise Gogoua',
+        'quarter': 'Saint-Michel',
+        'commune': 'Adjamé',
+        'source': 'photon',
+      });
+
+      final result = await GeocodingService(
+        dio: google,
+        backendDio: backend,
+      ).reverseGeocode(5.34, -4.02);
+
+      expect(result['commune'], 'Adjamé');
+      expect(result['quartier'], '60 Rue Alexise Gogoua');
+      expect(result['placeId'], '');
+      expect(backend.calls, 1);
+      expect(google.calls, 0);
+    });
+
+    test('accepte une réponse enveloppée dans data', () async {
+      final backend = _FakeDio(<String, dynamic>{
+        'data': <String, dynamic>{
+          'formatted': 'Rue Konan, Cocody',
+          'street': 'Rue Konan',
+          'commune': 'Cocody',
+          'source': 'google',
+        },
+      });
+      final google = _FakeDio(googleResult);
+
+      final result = await GeocodingService(
+        dio: google,
+        backendDio: backend,
+      ).reverseGeocode(5.3, -3.9);
+
+      expect(result['commune'], 'Cocody');
+      expect(google.calls, 0);
+    });
+
+    test('retombe sur Google si le serveur est injoignable', () async {
+      final google = _FakeDio(googleResult);
+      final backend = _FakeDio(<String, dynamic>{}, fail: true);
+
+      final result = await GeocodingService(
+        dio: google,
+        backendDio: backend,
+      ).reverseGeocode(5.3, -3.9);
+
+      expect(result['formatted'], 'Avenue Aka, Cocody');
+      expect(google.calls, 1);
+    });
+
+    test(
+      'retombe sur Google si le serveur ne rend que des coordonnées',
+      () async {
+        final google = _FakeDio(googleResult);
+        final backend = _FakeDio(<String, dynamic>{
+          'formatted': '5.3, -3.9',
+          'source': 'coordinates',
+        });
+
+        final result = await GeocodingService(
+          dio: google,
+          backendDio: backend,
+        ).reverseGeocode(5.3, -3.9);
+
+        expect(result['formatted'], 'Avenue Aka, Cocody');
+        expect(google.calls, 1);
+      },
+    );
   });
 }

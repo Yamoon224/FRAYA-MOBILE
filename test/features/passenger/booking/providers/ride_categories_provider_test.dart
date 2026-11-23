@@ -111,7 +111,7 @@ void main() {
   test(
     'rideCategories blocks pricing when destination placeId is local',
     () async {
-      for (final placeId in ['manual_1', 'manual_map_1', 'landmark_1']) {
+      for (final placeId in ['manual_1', 'landmark_1']) {
         final repository = _FakeBookingRepository();
         final container = ProviderContainer(
           overrides: [
@@ -144,6 +144,57 @@ void main() {
         expect(repository.calculateCalls, 0);
         expect(container.read(selectedCategoryProvider), isNull);
         expect(container.read(bookingErrorProvider), pricingUnavailableMessage);
+      }
+    },
+  );
+
+  test(
+    'rideCategories prices destinations picked on the map or found via OpenStreetMap',
+    () async {
+      for (final placeId in ['manual_map_1', 'osm:N42']) {
+        final repository = _FakeBookingRepository();
+        final container = ProviderContainer(
+          overrides: [
+            currentLocationProvider.overrideWith((ref) => const Stream.empty()),
+            getRideCategoriesUseCaseProvider.overrideWithValue(
+              GetRideCategoriesUseCase(repository),
+            ),
+            calculateRideCategoryPricesUseCaseProvider.overrideWithValue(
+              CalculateRideCategoryPricesUseCase(repository),
+            ),
+          ],
+        );
+        addTearDown(container.dispose);
+
+        container
+            .read(selectedPickupProvider.notifier)
+            .setPlace(
+              const PlaceDetails(
+                placeId: 'manual_pickup_1',
+                name: 'Pickup manuel',
+                address: 'Pickup manuel',
+                latitude: 5.3901,
+                longitude: -4.0502,
+              ),
+            );
+        container
+            .read(selectedDestinationProvider.notifier)
+            .setPlace(
+              PlaceDetails(
+                placeId: placeId,
+                name: 'Destination',
+                address: 'Destination',
+                latitude: 5.30,
+                longitude: -4.01,
+              ),
+            );
+
+        final result = await container
+            .read(rideCategoriesProvider.future)
+            .timeout(const Duration(seconds: 1));
+
+        expect(result, isNotEmpty, reason: placeId);
+        expect(repository.calculateCalls, greaterThan(0), reason: placeId);
       }
     },
   );
