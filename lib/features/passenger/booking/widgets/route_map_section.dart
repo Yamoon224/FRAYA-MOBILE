@@ -114,7 +114,8 @@ class _RouteMapSectionState extends ConsumerState<RouteMapSection>
     final lat2 = to.latitude * math.pi / 180;
     final dLng = (to.longitude - from.longitude) * math.pi / 180;
     final y = math.sin(dLng) * math.cos(lat2);
-    final x = math.cos(lat1) * math.sin(lat2) -
+    final x =
+        math.cos(lat1) * math.sin(lat2) -
         math.sin(lat1) * math.cos(lat2) * math.cos(dLng);
     return (math.atan2(y, x) * 180 / math.pi + 360) % 360;
   }
@@ -149,8 +150,10 @@ class _RouteMapSectionState extends ConsumerState<RouteMapSection>
     final nearbyDrivers = ref.watch(nearbyDriversProvider);
     final flowState = ref.watch(bookingFlowProvider);
     final pickupIcon = ref.watch(pickupMarkerIconProvider).asData?.value;
-    final destinationIcon =
-        ref.watch(destinationMarkerIconProvider).asData?.value;
+    final destinationIcon = ref
+        .watch(destinationMarkerIconProvider)
+        .asData
+        ?.value;
     final activeRideRoute = ref.watch(activeRideMapRouteProvider);
     final activeRideRouteQuery = activeRideRoute.query;
     final isRideInProgress =
@@ -175,12 +178,12 @@ class _RouteMapSectionState extends ConsumerState<RouteMapSection>
 
     // Démarrer l'animation dès qu'une nouvelle position driver arrive.
     // [prev] est passé pour servir de point de départ à la 1re animation.
-    ref.listen(
-      activeRideControllerProvider.select((r) => r?.driverLocation),
-      (prev, next) {
-        if (next != null) _onNewDriverPosition(prev: prev, next: next);
-      },
-    );
+    ref.listen(activeRideControllerProvider.select((r) => r?.driverLocation), (
+      prev,
+      next,
+    ) {
+      if (next != null) _onNewDriverPosition(prev: prev, next: next);
+    });
 
     final animatedPos = _interpolatedPos ?? ride?.driverLocation;
     final animatedBearing = _interpolatedBearing;
@@ -273,7 +276,10 @@ class _RouteMapSectionState extends ConsumerState<RouteMapSection>
             ? LatLng(widget.position!.latitude, widget.position!.longitude)
             : null;
         final destLatLng = widget.destination != null
-            ? LatLng(widget.destination!.latitude, widget.destination!.longitude)
+            ? LatLng(
+                widget.destination!.latitude,
+                widget.destination!.longitude,
+              )
             : null;
 
         if (directions != null && originLatLng != null && destLatLng != null) {
@@ -291,8 +297,7 @@ class _RouteMapSectionState extends ConsumerState<RouteMapSection>
               onDestinationTap: widget.onDestinationMarkerTap,
             );
 
-            final centerLat =
-                (originLatLng.latitude + destLatLng.latitude) / 2;
+            final centerLat = (originLatLng.latitude + destLatLng.latitude) / 2;
             final centerLng =
                 (originLatLng.longitude + destLatLng.longitude) / 2;
 

@@ -232,7 +232,9 @@ class _RejectionReasonBox extends StatelessWidget {
       ),
       child: Text(
         message,
-        style: AppTextStyles.small.copyWith(color: context.colors.textSecondary),
+        style: AppTextStyles.small.copyWith(
+          color: context.colors.textSecondary,
+        ),
       ),
     );
   }

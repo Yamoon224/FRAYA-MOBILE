@@ -15,9 +15,7 @@ class DriverActiveRideBanner extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final ride = ref.watch(
-      driverHomeProvider.select((s) => s.activeRide),
-    );
+    final ride = ref.watch(driverHomeProvider.select((s) => s.activeRide));
     if (ride == null) return const SizedBox.shrink();
 
     final text = _statusText(ride.status);

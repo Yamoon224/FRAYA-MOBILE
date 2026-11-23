@@ -107,7 +107,9 @@ class _MetricColumn extends StatelessWidget {
       children: [
         Text(
           label,
-          style: AppTextStyles.small.copyWith(color: context.colors.textSecondary),
+          style: AppTextStyles.small.copyWith(
+            color: context.colors.textSecondary,
+          ),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 4),

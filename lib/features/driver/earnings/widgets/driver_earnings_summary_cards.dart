@@ -234,9 +234,7 @@ class _MetricItem extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           textAlign: TextAlign.center,
-          style: AppTextStyles.xs.copyWith(
-            color: context.colors.textSecondary,
-          ),
+          style: AppTextStyles.xs.copyWith(color: context.colors.textSecondary),
         ),
         const SizedBox(height: 6),
         Text(
@@ -318,9 +316,7 @@ class _MiniStatCard extends StatelessWidget {
         color: surfaceColor,
         borderRadius: BorderRadius.circular(18),
         boxShadow: isDark ? null : AppColors.shadowMd,
-        border: isDark
-            ? Border.all(color: AppColors.darkBorder)
-            : null,
+        border: isDark ? Border.all(color: AppColors.darkBorder) : null,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

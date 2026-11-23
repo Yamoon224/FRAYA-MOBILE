@@ -5,12 +5,14 @@ import 'package:flutter_riverpod/legacy.dart';
 import '../../domain/models/auth_register_draft.dart';
 import '../../domain/repositories/auth_register_draft_repository.dart';
 
-typedef AuthRegisterStep1Action = Future<void> Function(String phoneNumber, {String? email});
+typedef AuthRegisterStep1Action =
+    Future<void> Function(String phoneNumber, {String? email});
 typedef AuthRegisterStep2Action =
     Future<void> Function(String phoneNumber, String verificationCode);
 typedef AuthRegisterCompleteAction =
     Future<void> Function(Map<String, dynamic> payload);
 typedef AuthRegisterSuccessReader = bool Function();
+
 class AuthRegisterFlowState {
   const AuthRegisterFlowState({
     this.currentStep = AuthRegisterFlowStep.contact,
@@ -304,6 +306,11 @@ class AuthRegisterFlowController extends StateNotifier<AuthRegisterFlowState> {
 
 String? _optionalText(String? value, [bool preserveSpaces = false]) {
   final trimmed = value?.trim();
-  return trimmed == null || trimmed.isEmpty ? null : preserveSpaces ? value : trimmed;
+  return trimmed == null || trimmed.isEmpty
+      ? null
+      : preserveSpaces
+      ? value
+      : trimmed;
 }
+
 const Object _sentinel = Object();

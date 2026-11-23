@@ -53,7 +53,9 @@ class DriverHomeActiveRidePassengerHeader extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.h1.copyWith(
                   fontSize: 17,
-                  color: context.colors.isDark ? const Color(0xFFE8E8E8) : const Color(0xFF202020),
+                  color: context.colors.isDark
+                      ? const Color(0xFFE8E8E8)
+                      : const Color(0xFF202020),
                 ),
               ),
               const SizedBox(height: 4),

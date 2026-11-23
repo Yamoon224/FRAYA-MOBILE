@@ -5,20 +5,14 @@ import '../../../../../core/utils/extensions.dart';
 import '../../../../../shared/utils/saved_place_icons.dart';
 
 class CustomSavedPlaceConfig {
-  const CustomSavedPlaceConfig({
-    required this.label,
-    required this.iconKey,
-  });
+  const CustomSavedPlaceConfig({required this.label, required this.iconKey});
 
   final String label;
   final String iconKey;
 }
 
 class CustomSavedPlaceDialog extends StatefulWidget {
-  const CustomSavedPlaceDialog({
-    super.key,
-    required this.initialLabel,
-  });
+  const CustomSavedPlaceDialog({super.key, required this.initialLabel});
 
   final String initialLabel;
 
@@ -73,7 +67,9 @@ class _CustomSavedPlaceDialogState extends State<CustomSavedPlaceDialog> {
                   avatar: Icon(
                     option.icon,
                     size: 18,
-                    color: selected ? Colors.white : context.colors.textSecondary,
+                    color: selected
+                        ? Colors.white
+                        : context.colors.textSecondary,
                   ),
                   onSelected: (_) {
                     setState(() {

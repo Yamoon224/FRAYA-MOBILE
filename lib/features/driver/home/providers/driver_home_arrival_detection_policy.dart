@@ -22,8 +22,7 @@ class DriverHomeArrivalDetectionPolicy {
     double exitThresholdMeters =
         AppConstants.driverDestinationArrivalExitRadiusMeters,
   }) {
-    return geoDistanceMeters(driverLocation, destination) >
-        exitThresholdMeters;
+    return geoDistanceMeters(driverLocation, destination) > exitThresholdMeters;
   }
 
   static bool shouldPromptArrival({

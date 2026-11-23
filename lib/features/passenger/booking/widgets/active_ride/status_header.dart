@@ -20,7 +20,9 @@ class StatusHeader extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           status.subtitle,
-          style: AppTextStyles.body.copyWith(color: context.colors.textSecondary),
+          style: AppTextStyles.body.copyWith(
+            color: context.colors.textSecondary,
+          ),
           textAlign: TextAlign.center,
         ),
       ],

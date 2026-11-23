@@ -56,7 +56,9 @@ class RideSummaryScreen extends ConsumerWidget {
                 Text(
                   'Retrouvez votre course dans l\'historique pour noter le chauffeur.',
                   textAlign: TextAlign.center,
-                  style: AppTextStyles.body.copyWith(color: context.colors.textSecondary),
+                  style: AppTextStyles.body.copyWith(
+                    color: context.colors.textSecondary,
+                  ),
                 ),
                 const SizedBox(height: AppTheme.spacingXl),
                 FilledButton(
@@ -145,7 +147,9 @@ class RideSummaryScreen extends ConsumerWidget {
       ),
       label: Text(
         'Signaler un problème',
-        style: AppTextStyles.small.copyWith(color: context.colors.textSecondary),
+        style: AppTextStyles.small.copyWith(
+          color: context.colors.textSecondary,
+        ),
       ),
     );
   }
@@ -184,7 +188,9 @@ class _SuccessHeader extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           'Vous êtes bien arrivé à destination',
-          style: AppTextStyles.body.copyWith(color: context.colors.textSecondary),
+          style: AppTextStyles.body.copyWith(
+            color: context.colors.textSecondary,
+          ),
         ),
       ],
     );

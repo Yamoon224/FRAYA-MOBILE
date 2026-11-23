@@ -17,10 +17,7 @@ Failure mapDriverRideException(Object error) {
     return ValidationFailure(message: error.message, fields: error.fields);
   }
   if (error is ServerException) {
-    return ServerFailure(
-      message: error.message,
-      statusCode: error.statusCode,
-    );
+    return ServerFailure(message: error.message, statusCode: error.statusCode);
   }
   return ServerFailure(message: error.toString());
 }

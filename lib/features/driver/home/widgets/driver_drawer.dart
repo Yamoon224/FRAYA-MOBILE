@@ -123,9 +123,7 @@ class DriverDrawer extends ConsumerWidget {
                       onTap: () => _logout(context, ref),
                     ),
                     const SizedBox(height: 18),
-                    DriverHelpCard(
-                      onPressed: () => _openSupport(context),
-                    ),
+                    DriverHelpCard(onPressed: () => _openSupport(context)),
                     if (specialOffer != null) ...[
                       const SizedBox(height: 18),
                       SpecialOfferCard(

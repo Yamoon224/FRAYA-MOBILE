@@ -161,7 +161,9 @@ class _ResultCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             result.message,
-            style: AppTextStyles.small.copyWith(color: context.colors.textSecondary),
+            style: AppTextStyles.small.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
         ],
       ),

@@ -28,7 +28,8 @@ class DriverVehicleRemoteDataSource {
         'color': submission.color,
         'licensePlate': submission.licensePlate,
         'range': submission.range,
-        if (submission.secondaryRange != null && submission.secondaryRange!.isNotEmpty)
+        if (submission.secondaryRange != null &&
+            submission.secondaryRange!.isNotEmpty)
           'secondaryRange': submission.secondaryRange,
         'sidUserId': submission.sidUserId.toString(),
         'vehicleStatus': 'PENDING_VALIDATION',
@@ -122,7 +123,8 @@ class DriverVehicleRemoteDataSource {
         '/vehicles/$vehicleId/change-requests',
         fields: {'secondaryRange': secondaryRange},
         documents: {
-          for (final entry in photos.entries) entry.key.backendField: entry.value,
+          for (final entry in photos.entries)
+            entry.key.backendField: entry.value,
         },
       );
       return _parseResponse(response, 'demande de seconde gamme');

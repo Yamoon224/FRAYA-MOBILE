@@ -13,8 +13,9 @@ class BookingOriginSnapshot {
   final DateTime capturedAt;
 }
 
-final bookingOriginSnapshotProvider =
-    StateProvider<BookingOriginSnapshot?>((ref) => null);
+final bookingOriginSnapshotProvider = StateProvider<BookingOriginSnapshot?>(
+  (ref) => null,
+);
 
 final bookingManualRefreshTriggerProvider = StateProvider<int>((ref) => 0);
 

@@ -204,7 +204,9 @@ class _VerifiedChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: context.colors.isDark ? const Color(0xFF1B5E20) : const Color(0xFFE8F5E9),
+        color: context.colors.isDark
+            ? const Color(0xFF1B5E20)
+            : const Color(0xFFE8F5E9),
         borderRadius: BorderRadius.circular(AppTheme.radiusSm),
         border: Border.all(
           color: const Color(0xFF4CAF50).withValues(alpha: 0.2),
@@ -213,12 +215,20 @@ class _VerifiedChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.shield_outlined, color: context.colors.isDark ? const Color(0xFF81C784) : const Color(0xFF2E7D32), size: 14),
+          Icon(
+            Icons.shield_outlined,
+            color: context.colors.isDark
+                ? const Color(0xFF81C784)
+                : const Color(0xFF2E7D32),
+            size: 14,
+          ),
           const SizedBox(width: 4),
           Text(
             'Vérifié',
             style: AppTextStyles.xs.copyWith(
-              color: context.colors.isDark ? const Color(0xFF81C784) : const Color(0xFF2E7D32),
+              color: context.colors.isDark
+                  ? const Color(0xFF81C784)
+                  : const Color(0xFF2E7D32),
               fontWeight: FontWeight.bold,
             ),
           ),

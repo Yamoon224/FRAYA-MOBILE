@@ -117,7 +117,8 @@ class _DriverHomeMapStageState extends ConsumerState<DriverHomeMapStage>
     // Priorité 2 : bearing géodésique calculé depuis le delta de position
     final prev = _prevMarkerPosition ?? oldWidget.driverMarkerPosition;
     final next = widget.driverMarkerPosition;
-    if (prev != null && next != null &&
+    if (prev != null &&
+        next != null &&
         (prev.latitude != next.latitude || prev.longitude != next.longitude)) {
       _currentBearing = _geodesicBearing(prev, next);
     }
@@ -129,7 +130,8 @@ class _DriverHomeMapStageState extends ConsumerState<DriverHomeMapStage>
     final lat2 = to.latitude * math.pi / 180;
     final dLng = (to.longitude - from.longitude) * math.pi / 180;
     final y = math.sin(dLng) * math.cos(lat2);
-    final x = math.cos(lat1) * math.sin(lat2) -
+    final x =
+        math.cos(lat1) * math.sin(lat2) -
         math.sin(lat1) * math.cos(lat2) * math.cos(dLng);
     return (math.atan2(y, x) * 180 / math.pi + 360) % 360;
   }

@@ -41,7 +41,9 @@ class RideDetailsSection extends StatelessWidget {
           child: Text(
             'Montant total',
             overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.body.copyWith(color: context.colors.textSecondary),
+            style: AppTextStyles.body.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
         ),
         const SizedBox(width: 8),

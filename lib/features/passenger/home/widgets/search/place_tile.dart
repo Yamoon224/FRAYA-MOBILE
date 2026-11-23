@@ -42,7 +42,9 @@ class PlaceTile extends StatelessWidget {
       trailing: distance != null
           ? Text(
               distance!,
-              style: AppTextStyles.xs.copyWith(color: context.colors.textTertiary),
+              style: AppTextStyles.xs.copyWith(
+                color: context.colors.textTertiary,
+              ),
             )
           : null,
       onTap: onTap,

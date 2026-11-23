@@ -163,7 +163,9 @@ class _EmptySavedPlaces extends StatelessWidget {
       children: [
         Text(
           'Aucune adresse enregistrée.',
-          style: AppTextStyles.small.copyWith(color: context.colors.textTertiary),
+          style: AppTextStyles.small.copyWith(
+            color: context.colors.textTertiary,
+          ),
         ),
       ],
     );

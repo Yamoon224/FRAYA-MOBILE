@@ -23,10 +23,9 @@ class DriverSecurityScreen extends ConsumerWidget {
     return AccountSecurityScreen(
       isSubmitting: state.isSubmitting,
       onSubmit: (oldPassword, newPassword) {
-        return ref.read(driverSecurityProvider.notifier).changePassword(
-          oldPassword: oldPassword,
-          newPassword: newPassword,
-        );
+        return ref
+            .read(driverSecurityProvider.notifier)
+            .changePassword(oldPassword: oldPassword, newPassword: newPassword);
       },
     );
   }

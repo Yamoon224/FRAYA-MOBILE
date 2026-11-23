@@ -393,10 +393,7 @@ class _PasswordTip extends StatelessWidget {
 // ─── Submit button ────────────────────────────────────────────────────────────
 
 class _SubmitButton extends StatelessWidget {
-  const _SubmitButton({
-    required this.isSubmitting,
-    required this.onPressed,
-  });
+  const _SubmitButton({required this.isSubmitting, required this.onPressed});
 
   final bool isSubmitting;
   final VoidCallback onPressed;

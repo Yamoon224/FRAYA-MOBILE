@@ -47,8 +47,9 @@ class _RoutePreviewScreenState extends ConsumerState<RoutePreviewScreen> {
       if (!mounted) return;
       if (ref.read(selectedDestinationProvider) != null) _expandSheet();
       ref.read(locationTrackingRequestCountProvider.notifier).state++;
-      _trackingNotifier =
-          ref.read(locationTrackingRequestCountProvider.notifier);
+      _trackingNotifier = ref.read(
+        locationTrackingRequestCountProvider.notifier,
+      );
       _trackingNotifier!.state++;
       _hasRequestedLocation = true;
     });
@@ -104,7 +105,8 @@ class _RoutePreviewScreenState extends ConsumerState<RoutePreviewScreen> {
     final position = positionAsync.asData?.value;
     final originSnapshot = ref.watch(bookingOriginSnapshotProvider);
     final activeRideRouteQuery = ref.watch(activeRideMapRouteQueryProvider);
-    final isRideInProgress = flowState == BookingFlowState.inProgress &&
+    final isRideInProgress =
+        flowState == BookingFlowState.inProgress &&
         activeRide?.status == RideStatus.inProgress;
 
     if (!isRideInProgress && _isFollowingDriver) {
@@ -118,14 +120,14 @@ class _RoutePreviewScreenState extends ConsumerState<RoutePreviewScreen> {
       });
     }
 
-    ref.listen(
-      activeRideControllerProvider.select((r) => r?.driverLocation),
-      (_, next) {
-        if (next == null || !isRideInProgress || !mounted) return;
-        if (!_isFollowingDriver) setState(() => _isFollowingDriver = true);
-        _followDriverTo(next);
-      },
-    );
+    ref.listen(activeRideControllerProvider.select((r) => r?.driverLocation), (
+      _,
+      next,
+    ) {
+      if (next == null || !isRideInProgress || !mounted) return;
+      if (!_isFollowingDriver) setState(() => _isFollowingDriver = true);
+      _followDriverTo(next);
+    });
 
     final viewportTarget = resolveRoutePreviewViewportTarget(
       flowState: flowState,
@@ -338,7 +340,8 @@ class _RoutePreviewScreenState extends ConsumerState<RoutePreviewScreen> {
   void _handleCameraMoveStarted() {
     if (_isFollowingDriver || _isFollowAnimationInProgress) {
       _isFollowAnimationInProgress = false;
-      if (_isFollowingDriver && mounted) setState(() => _isFollowingDriver = false);
+      if (_isFollowingDriver && mounted)
+        setState(() => _isFollowingDriver = false);
       return;
     }
     if (!_viewportController.handleCameraMoveStarted() || !mounted) return;

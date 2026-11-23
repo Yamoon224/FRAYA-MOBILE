@@ -13,7 +13,8 @@ class RegisterStep3Params {
   final Map<String, dynamic> userData;
 }
 
-class RegisterStep3Usecase extends UseCase<Map<String, dynamic>, RegisterStep3Params> {
+class RegisterStep3Usecase
+    extends UseCase<Map<String, dynamic>, RegisterStep3Params> {
   RegisterStep3Usecase(this._repository);
 
   final PassengerAuthRepository _repository;

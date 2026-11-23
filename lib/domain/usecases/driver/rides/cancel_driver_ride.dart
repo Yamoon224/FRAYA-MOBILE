@@ -8,10 +8,7 @@ import '../../../usecases/usecase.dart';
 import 'driver_ride_failure_mapper.dart';
 
 class CancelDriverRideParams {
-  const CancelDriverRideParams({
-    required this.rideId,
-    this.reason,
-  });
+  const CancelDriverRideParams({required this.rideId, this.reason});
 
   final String rideId;
   final String? reason;

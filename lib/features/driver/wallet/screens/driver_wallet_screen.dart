@@ -185,10 +185,7 @@ class _CircleIconButton extends StatelessWidget {
         boxShadow: context.colors.isDark ? null : AppColors.shadowSm,
       ),
       child: IconButton(
-        icon: Icon(
-          icon,
-          color: context.colors.textPrimary,
-        ),
+        icon: Icon(icon, color: context.colors.textPrimary),
         onPressed: onPressed,
       ),
     );

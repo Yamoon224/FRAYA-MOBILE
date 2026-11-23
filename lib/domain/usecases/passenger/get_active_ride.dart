@@ -9,10 +9,7 @@ import '../usecase.dart';
 import 'booking_failure_mapper.dart';
 
 class GetActiveRideParams {
-  const GetActiveRideParams({
-    required this.userId,
-    this.rideId,
-  });
+  const GetActiveRideParams({required this.userId, this.rideId});
 
   final int userId;
   final String? rideId;
@@ -24,9 +21,7 @@ class GetActiveRideUseCase extends UseCase<ActiveRide?, GetActiveRideParams> {
   final BookingRepository _repository;
 
   @override
-  Future<Either<Failure, ActiveRide?>> call(
-    GetActiveRideParams params,
-  ) async {
+  Future<Either<Failure, ActiveRide?>> call(GetActiveRideParams params) async {
     try {
       final ride = await _repository.getActiveRide(
         params.userId,

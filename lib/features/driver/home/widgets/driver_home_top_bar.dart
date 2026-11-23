@@ -274,7 +274,13 @@ class _FloatingCircleButton extends StatelessWidget {
         ),
         child: IconButton(
           padding: EdgeInsets.zero,
-          icon: Icon(icon, color: iconColor == AppColors.textPrimary ? context.colors.textPrimary : iconColor, size: 22),
+          icon: Icon(
+            icon,
+            color: iconColor == AppColors.textPrimary
+                ? context.colors.textPrimary
+                : iconColor,
+            size: 22,
+          ),
           onPressed: onPressed,
         ),
       ),

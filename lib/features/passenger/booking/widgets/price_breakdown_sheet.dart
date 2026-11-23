@@ -119,14 +119,25 @@ class _PriceBreakdownSheet extends StatelessWidget {
           const SizedBox(height: 16),
           _Row('Prix de base', 'Forfait de prise en charge', basePrice),
           const SizedBox(height: 12),
-          _Row('Distance ($distanceText)', 'Tarif kilométrique parcouru', distancePrice),
+          _Row(
+            'Distance ($distanceText)',
+            'Tarif kilométrique parcouru',
+            distancePrice,
+          ),
           const SizedBox(height: 12),
-          _Row('Durée ($durationText)', 'Temps estimé du trajet', durationPrice),
+          _Row(
+            'Durée ($durationText)',
+            'Temps estimé du trajet',
+            durationPrice,
+          ),
           const Divider(height: 28),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Total', style: AppTextStyles.h4.copyWith(fontWeight: FontWeight.bold)),
+              Text(
+                'Total',
+                style: AppTextStyles.h4.copyWith(fontWeight: FontWeight.bold),
+              ),
               Text(
                 '${AppDateUtils.formatPrice(totalPrice)} FCFA',
                 style: AppTextStyles.h4.copyWith(

@@ -29,7 +29,7 @@ class DashedRectPainter extends CustomPainter {
     final Path path = Path()..addRRect(rrect);
     final Path dashedPath = Path();
     double distance = 0.0;
-    
+
     for (final PathMetric metric in path.computeMetrics()) {
       while (distance < metric.length) {
         dashedPath.addPath(

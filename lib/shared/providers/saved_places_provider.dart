@@ -4,7 +4,8 @@ import '../../core/services/saved_places_service.dart';
 import '../../features/passenger/auth/providers/passenger_auth_provider.dart';
 import '../../features/passenger/auth/providers/passenger_auth_user_id.dart';
 
-export '../../core/models/places_models.dart' show SavedAddress, SavedAddressType;
+export '../../core/models/places_models.dart'
+    show SavedAddress, SavedAddressType;
 
 part 'saved_places_provider.g.dart';
 

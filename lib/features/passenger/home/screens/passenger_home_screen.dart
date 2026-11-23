@@ -141,7 +141,9 @@ class _PassengerHomeScreenState extends ConsumerState<PassengerHomeScreen>
         maybeShowPinMigrationPrompt(
           context,
           onAccept: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(builder: (_) => const PassengerSecurityScreen()),
+            MaterialPageRoute<void>(
+              builder: (_) => const PassengerSecurityScreen(),
+            ),
           ),
         ),
       );
@@ -389,13 +391,9 @@ class _HomeLoadingOverlayState extends State<_HomeLoadingOverlay>
       vsync: this,
       duration: const Duration(milliseconds: 1200),
     )..repeat(reverse: true);
-    _pulseAnimation = Tween<double>(
-      begin: 0.6,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _pulseController,
-      curve: Curves.easeInOut,
-    ));
+    _pulseAnimation = Tween<double>(begin: 0.6, end: 1.0).animate(
+      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
+    );
   }
 
   @override

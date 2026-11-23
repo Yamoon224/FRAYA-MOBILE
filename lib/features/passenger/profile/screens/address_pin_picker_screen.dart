@@ -33,10 +33,7 @@ class _AddressPinPickerScreenState extends State<AddressPinPickerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Position precise'),
-        centerTitle: false,
-      ),
+      appBar: AppBar(title: const Text('Position precise'), centerTitle: false),
       body: Stack(
         children: [
           Positioned.fill(

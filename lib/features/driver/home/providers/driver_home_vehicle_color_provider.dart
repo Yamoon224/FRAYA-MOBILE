@@ -8,7 +8,9 @@ import '../../../../core/utils/vehicle_ui_utils.dart';
 import '../../auth/providers/driver_auth_provider.dart';
 
 final driverVehicleMarkerColorProvider = Provider<Color>((ref) {
-  final userData = ref.watch(driverAuthProvider.select((state) => state.userData));
+  final userData = ref.watch(
+    driverAuthProvider.select((state) => state.userData),
+  );
   return DriverHomeVehicleColorResolver.resolve(userData);
 });
 
@@ -16,7 +18,8 @@ abstract final class DriverHomeVehicleColorResolver {
   static Color resolve(Map<String, dynamic>? userData) {
     final vehicle = _asMap(userData?['vehicle']);
     final vehicule = _asMap(userData?['vehicule']);
-    final rawColor = _asString(vehicle?['color']) ??
+    final rawColor =
+        _asString(vehicle?['color']) ??
         _asString(vehicule?['color']) ??
         _asString(userData?['vehicleColor']) ??
         _asString(userData?['color']);

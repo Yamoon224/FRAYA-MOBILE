@@ -102,8 +102,9 @@ class DriverKycUpdateDocumentTile extends ConsumerWidget {
   }
 
   Future<void> _pickDocument(BuildContext context, WidgetRef ref) async {
-    final cameraAvailable =
-        ImagePicker().supportsImageSource(ImageSource.camera);
+    final cameraAvailable = ImagePicker().supportsImageSource(
+      ImageSource.camera,
+    );
 
     final source = await DriverDocumentSourceSheet.show(
       context,

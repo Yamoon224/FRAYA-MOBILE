@@ -40,17 +40,23 @@ Future<void> maybeShowPinMigrationPrompt(
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(_PinMigrationChoice.later),
+            onPressed: () =>
+                Navigator.of(dialogContext).pop(_PinMigrationChoice.later),
             child: const Text('Plus tard'),
           ),
           if (!knownLegacy)
             TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(_PinMigrationChoice.alreadyPin),
+              onPressed: () => Navigator.of(
+                dialogContext,
+              ).pop(_PinMigrationChoice.alreadyPin),
               child: const Text("Non, j'ai déjà 4 chiffres"),
             ),
           FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(_PinMigrationChoice.switchNow),
-            child: Text(knownLegacy ? 'Passer à 4 chiffres' : 'Oui, passer à 4 chiffres'),
+            onPressed: () =>
+                Navigator.of(dialogContext).pop(_PinMigrationChoice.switchNow),
+            child: Text(
+              knownLegacy ? 'Passer à 4 chiffres' : 'Oui, passer à 4 chiffres',
+            ),
           ),
         ],
       ),

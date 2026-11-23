@@ -110,7 +110,8 @@ class _AuthRegisterOtpStepState extends State<AuthRegisterOtpStep> {
 
   @override
   Widget build(BuildContext context) {
-    final canResend = widget.otpResendSecondsRemaining <= 0 &&
+    final canResend =
+        widget.otpResendSecondsRemaining <= 0 &&
         !widget.isResendingOtp &&
         !widget.otpResendLimitReached;
     return Form(

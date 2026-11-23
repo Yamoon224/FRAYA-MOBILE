@@ -40,11 +40,7 @@ class DriverHomeQueuedRideBanner extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.schedule_rounded,
-            color: Colors.white,
-            size: 18,
-          ),
+          const Icon(Icons.schedule_rounded, color: Colors.white, size: 18),
           const SizedBox(width: 10),
           Expanded(
             child: Column(

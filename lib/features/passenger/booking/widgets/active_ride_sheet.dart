@@ -130,7 +130,9 @@ class ActiveRideSheet extends ConsumerWidget {
             ],
             const SizedBox(height: AppTheme.spacingXl),
             RouteLocationItem(
-              iconBackground: context.colors.isDark ? const Color(0xFF1B4332) : const Color(0xFFDDF6EA),
+              iconBackground: context.colors.isDark
+                  ? const Color(0xFF1B4332)
+                  : const Color(0xFFDDF6EA),
               iconColor: AppColors.success,
               icon: Icons.location_on,
               label: 'Point de départ',
@@ -138,7 +140,9 @@ class ActiveRideSheet extends ConsumerWidget {
             ),
             const SizedBox(height: AppTheme.spacingLg),
             RouteLocationItem(
-              iconBackground: context.colors.isDark ? const Color(0xFF3D2B00) : const Color(0xFFFFE9B3),
+              iconBackground: context.colors.isDark
+                  ? const Color(0xFF3D2B00)
+                  : const Color(0xFFFFE9B3),
               iconColor: const Color(0xFFCBA153),
               icon: Icons.place,
               label: 'Destination',

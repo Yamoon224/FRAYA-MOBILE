@@ -33,7 +33,9 @@ class SosAlertSection extends ConsumerWidget {
           child: Text(
             state.isSubmitting ? 'Envoi en cours...' : 'Déclencher le SOS',
             style: AppTextStyles.body.copyWith(
-              color: state.isSubmitting ? context.colors.textSecondary : AppColors.error,
+              color: state.isSubmitting
+                  ? context.colors.textSecondary
+                  : AppColors.error,
               fontWeight: FontWeight.w600,
               decoration: state.isSubmitting ? null : TextDecoration.underline,
               decorationColor: AppColors.error,
@@ -43,5 +45,4 @@ class SosAlertSection extends ConsumerWidget {
       ],
     );
   }
-
 }

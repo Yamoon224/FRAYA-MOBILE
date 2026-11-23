@@ -1,4 +1,4 @@
-﻿import 'package:dio/dio.dart';
+import 'package:dio/dio.dart';
 
 import '../../../core/utils/logger.dart';
 
@@ -44,10 +44,7 @@ class BookingRateResponseHelper {
     if (statusCode != 409) return false;
 
     final normalized = _normalizeForSearch(
-      <String>[
-        message,
-        _stringifyResponseData(responseData),
-      ].join(' '),
+      <String>[message, _stringifyResponseData(responseData)].join(' '),
     );
     if (normalized.isEmpty) return false;
 

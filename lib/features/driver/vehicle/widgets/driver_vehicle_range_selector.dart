@@ -42,8 +42,9 @@ class DriverVehicleRangeSelector extends StatelessWidget {
                   color: isSelected ? AppColors.primary : AppColors.border,
                   width: isSelected ? 1.5 : 1,
                 ),
-                boxShadow:
-                    isSelected ? AppColors.shadowYellowSm : AppColors.shadowSm,
+                boxShadow: isSelected
+                    ? AppColors.shadowYellowSm
+                    : AppColors.shadowSm,
               ),
               child: Row(
                 children: [

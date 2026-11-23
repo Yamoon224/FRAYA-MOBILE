@@ -86,10 +86,7 @@ class _DriverHistoryDaySectionView extends StatelessWidget {
 }
 
 class _DriverHistoryEmptyState extends StatelessWidget {
-  const _DriverHistoryEmptyState({
-    required this.message,
-    required this.isDark,
-  });
+  const _DriverHistoryEmptyState({required this.message, required this.isDark});
 
   final String message;
   final bool isDark;
@@ -111,11 +108,7 @@ class _DriverHistoryEmptyState extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Icon(
-            Icons.history_toggle_off_rounded,
-            size: 40,
-            color: iconColor,
-          ),
+          Icon(Icons.history_toggle_off_rounded, size: 40, color: iconColor),
           const SizedBox(height: 12),
           Text(
             message,

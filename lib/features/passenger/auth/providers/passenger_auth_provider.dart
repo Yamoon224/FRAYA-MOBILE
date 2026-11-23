@@ -79,7 +79,8 @@ class PassengerAuthNotifier extends StateNotifier<AuthState> {
     result.fold((failure) => _setError(failure), (response) {
       _handleLoginResponse(response);
       // Le mot de passe saisi dit si le compte est déjà à 4 chiffres (rien n'est conservé).
-      if (state.status != AuthStatus.error && state.status != AuthStatus.wrongRole) {
+      if (state.status != AuthStatus.error &&
+          state.status != AuthStatus.wrongRole) {
         unawaited(PinMigrationService().recordLogin(password));
       }
     });

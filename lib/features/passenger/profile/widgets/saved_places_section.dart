@@ -50,10 +50,8 @@ class _SavedPlacesSectionState extends ConsumerState<SavedPlacesSection> {
           data: (places) => Column(
             children: [
               ...places.map(
-                (place) => SavedPlaceTile(
-                  address: place,
-                  isEditMode: _isEditMode,
-                ),
+                (place) =>
+                    SavedPlaceTile(address: place, isEditMode: _isEditMode),
               ),
               const SizedBox(height: 12),
               if (!_isEditMode) const AddPlaceButton(),

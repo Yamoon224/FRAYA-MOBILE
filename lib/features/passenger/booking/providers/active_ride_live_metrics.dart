@@ -117,7 +117,10 @@ class ActiveRideLiveMetricsCalculator {
     final destination = ride.destinationLocation;
     if (destination == null || averageSpeedKmh <= 0) return null;
 
-    final distanceMetersValue = distanceMeters(ride.driverLocation, destination);
+    final distanceMetersValue = distanceMeters(
+      ride.driverLocation,
+      destination,
+    );
     final durationMinutes =
         distanceMetersValue <= arrivalProgressCompleteDistanceMeters
         ? 0

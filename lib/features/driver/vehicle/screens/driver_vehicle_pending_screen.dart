@@ -203,7 +203,9 @@ class _StatusHero extends StatelessWidget {
           const SizedBox(height: AppTheme.spacingSm),
           Text(
             _message,
-            style: context.textBody.copyWith(color: context.colors.textSecondary),
+            style: context.textBody.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
         ],
       ),
@@ -291,11 +293,7 @@ class _StatusBadge extends StatelessWidget {
         const Color(0xFFFEE2E2),
         AppColors.error,
       ),
-      _ => (
-        'Non soumis',
-        colors.greyExtraLight,
-        colors.textSecondary,
-      ),
+      _ => ('Non soumis', colors.greyExtraLight, colors.textSecondary),
     };
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -306,10 +304,7 @@ class _StatusBadge extends StatelessWidget {
         color: bg,
         borderRadius: BorderRadius.circular(999),
       ),
-      child: Text(
-        label,
-        style: context.textSmall.copyWith(color: fg),
-      ),
+      child: Text(label, style: context.textSmall.copyWith(color: fg)),
     );
   }
 }

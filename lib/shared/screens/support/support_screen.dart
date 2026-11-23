@@ -85,7 +85,9 @@ class _SupportScreenState extends ConsumerState<SupportScreen> {
           const SizedBox(height: AppTheme.spacingSm),
           Text(
             'Solution temporaire en attendant l\'integration du module de chat complet.',
-            style: AppTextStyles.small.copyWith(color: context.colors.textSecondary),
+            style: AppTextStyles.small.copyWith(
+              color: context.colors.textSecondary,
+            ),
             textAlign: TextAlign.center,
           ),
         ],
@@ -148,7 +150,9 @@ class _SupportHeroCard extends StatelessWidget {
           const SizedBox(height: AppTheme.spacingSm),
           Text(
             'Choisissez le sujet qui vous concerne puis ouvrez WhatsApp avec un message deja prepare pour notre equipe.',
-            style: AppTextStyles.body.copyWith(color: context.colors.textSecondary),
+            style: AppTextStyles.body.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
         ],
       ),
@@ -209,10 +213,17 @@ class _MessagePreview extends StatelessWidget {
         children: [
           Text(
             description,
-            style: AppTextStyles.small.copyWith(color: context.colors.textSecondary),
+            style: AppTextStyles.small.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
           const SizedBox(height: AppTheme.spacingMd),
-          Text(message, style: AppTextStyles.body.copyWith(color: context.colors.textPrimary)),
+          Text(
+            message,
+            style: AppTextStyles.body.copyWith(
+              color: context.colors.textPrimary,
+            ),
+          ),
         ],
       ),
     );

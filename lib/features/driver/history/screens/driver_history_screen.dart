@@ -62,10 +62,7 @@ class _DriverHistoryScreenState extends ConsumerState<DriverHistoryScreen> {
         surfaceTintColor: Colors.transparent,
         title: Text(
           'Historique',
-          style: AppTextStyles.h1.copyWith(
-            fontSize: 20,
-            color: titleColor,
-          ),
+          style: AppTextStyles.h1.copyWith(fontSize: 20, color: titleColor),
         ),
         centerTitle: true,
         leading: Padding(

@@ -159,7 +159,9 @@ class _HighlightStatCard extends StatelessWidget {
       ),
     );
     final valueStyle = AppTextStyles.h1.copyWith(
-      color: context.colors.isDark ? const Color(0xFFE8E8E8) : const Color(0xFF161616),
+      color: context.colors.isDark
+          ? const Color(0xFFE8E8E8)
+          : const Color(0xFF161616),
       fontSize: context.responsiveValue<double>(
         compact: 18,
         phone: 20,
@@ -206,7 +208,9 @@ class _HighlightStatCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: context.textBody.copyWith(
-                    color: context.colors.isDark ? const Color(0xFFD0D0D0) : const Color(0xFF2C2C2C),
+                    color: context.colors.isDark
+                        ? const Color(0xFFD0D0D0)
+                        : const Color(0xFF2C2C2C),
                   ),
                 ),
               ),

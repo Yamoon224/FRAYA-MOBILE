@@ -28,6 +28,7 @@ class DriverHomeLocationSyncPolicy {
     }
 
     final movedDistance = geoDistanceMeters(previousLocation, nextLocation);
-    return movedDistance >= distanceThresholdMeters || elapsed >= maxSilentInterval;
+    return movedDistance >= distanceThresholdMeters ||
+        elapsed >= maxSilentInterval;
   }
 }

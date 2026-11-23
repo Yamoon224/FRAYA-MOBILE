@@ -25,7 +25,8 @@ class _DriverProfileEditDialogState
     super.initState();
     final userData = ref.read(driverAuthProvider).userData ?? {};
     _firstNameController = TextEditingController(
-      text: userData['firstNames']?.toString() ??
+      text:
+          userData['firstNames']?.toString() ??
           userData['firstName']?.toString() ??
           '',
     );
@@ -141,7 +142,10 @@ class _DriverProfileEditDialogState
         labelText: label,
         prefixIcon: Icon(icon, size: 20),
         border: const OutlineInputBorder(),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 14,
+        ),
       ),
       validator: validator,
     );
@@ -149,7 +153,9 @@ class _DriverProfileEditDialogState
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
-    await ref.read(driverProfileControllerProvider.notifier).updateProfile(
+    await ref
+        .read(driverProfileControllerProvider.notifier)
+        .updateProfile(
           firstName: _firstNameController.text.trim(),
           lastName: _lastNameController.text.trim(),
           email: _emailController.text.trim(),

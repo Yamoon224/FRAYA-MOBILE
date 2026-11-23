@@ -70,53 +70,53 @@ extension _DriverHomeScreenHelpers on _DriverHomeScreenState {
   }
 
   void _listenRealtimeRideStatus() {
-    ref.listen<DriverRideStatusRealtimeEvent?>(
-      driverRideStatusRealtimeProvider,
-      (previous, next) {
-        if (next == null) return;
-        final notificationKey =
-            '${next.rideId}|${next.status}|${next.updatedAt.toIso8601String()}';
-        if (_lastDriverStatusNotificationKey == notificationKey) return;
-        _lastDriverStatusNotificationKey = notificationKey;
-        final alreadyNotified = _notifiedRideExitIds.contains(next.rideId);
-        final locallyCancelled = _locallyCancelledRideIds.contains(next.rideId);
-        if (next.isCancelled || next.isCompleted) {
-          _notifiedRideExitIds.add(next.rideId);
-          unawaited(
-            ref.read(driverHomeProvider.notifier).applyRealtimeRideStatus(next),
+    ref.listen<
+      DriverRideStatusRealtimeEvent?
+    >(driverRideStatusRealtimeProvider, (previous, next) {
+      if (next == null) return;
+      final notificationKey =
+          '${next.rideId}|${next.status}|${next.updatedAt.toIso8601String()}';
+      if (_lastDriverStatusNotificationKey == notificationKey) return;
+      _lastDriverStatusNotificationKey = notificationKey;
+      final alreadyNotified = _notifiedRideExitIds.contains(next.rideId);
+      final locallyCancelled = _locallyCancelledRideIds.contains(next.rideId);
+      if (next.isCancelled || next.isCompleted) {
+        _notifiedRideExitIds.add(next.rideId);
+        unawaited(
+          ref.read(driverHomeProvider.notifier).applyRealtimeRideStatus(next),
+        );
+      }
+
+      if (next.isCancelled) {
+        final cancelledByDriver = next.changeActor == RideChangeActor.driver;
+        if (!locallyCancelled && !cancelledByDriver) {
+          // Le motif reste affiché à l'écran même si l'annulation a déjà été signalée sans motif.
+          ref
+              .read(driverCancellationNoticeProvider.notifier)
+              .state = DriverCancellationNotice(
+            rideId: next.rideId,
+            reason: DriverCancellationNotice.cleanReason(next.reason),
+            at: DateTime.now(),
           );
         }
-
-        if (next.isCancelled) {
-          final cancelledByDriver = next.changeActor == RideChangeActor.driver;
-          if (!locallyCancelled && !cancelledByDriver) {
-            // Le motif reste affiché à l'écran même si l'annulation a déjà été signalée sans motif.
-            ref.read(driverCancellationNoticeProvider.notifier).state =
-                DriverCancellationNotice(
-                  rideId: next.rideId,
-                  reason: DriverCancellationNotice.cleanReason(next.reason),
-                  at: DateTime.now(),
-                );
-          }
-          if (locallyCancelled || cancelledByDriver || alreadyNotified) {
-            _locallyCancelledRideIds.remove(next.rideId);
-            return;
-          }
-          final reason = next.reason?.trim();
-          final message = (reason != null && reason.isNotEmpty)
-              ? 'Le passager a annulé la course.\n\nMotif : $reason'
-              : 'Le passager a annulé la course.';
-          unawaited(_showRideCancelledDialog(message));
+        if (locallyCancelled || cancelledByDriver || alreadyNotified) {
+          _locallyCancelledRideIds.remove(next.rideId);
           return;
         }
-        if (next.isCompleted) {
-          _showRideStatusPopup(
-            title: 'Course terminée',
-            message: 'La course a été terminée.',
-          );
-        }
-      },
-    );
+        final reason = next.reason?.trim();
+        final message = (reason != null && reason.isNotEmpty)
+            ? 'Le passager a annulé la course.\n\nMotif : $reason'
+            : 'Le passager a annulé la course.';
+        unawaited(_showRideCancelledDialog(message));
+        return;
+      }
+      if (next.isCompleted) {
+        _showRideStatusPopup(
+          title: 'Course terminée',
+          message: 'La course a été terminée.',
+        );
+      }
+    });
   }
 
   void _listenArrivalDetection(BuildContext context) {

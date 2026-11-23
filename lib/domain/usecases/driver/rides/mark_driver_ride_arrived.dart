@@ -26,9 +26,7 @@ class MarkDriverRideArrivedUseCase
   final DriverRideRepository _repository;
 
   @override
-  Future<Either<Failure, void>> call(
-    MarkDriverRideArrivedParams params,
-  ) async {
+  Future<Either<Failure, void>> call(MarkDriverRideArrivedParams params) async {
     try {
       await _repository.markArrived(
         params.rideId,

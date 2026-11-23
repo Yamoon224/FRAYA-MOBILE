@@ -11,9 +11,8 @@ Future<bool> showDriverCancelRideConfirmationDialog(
 ) async {
   final confirmed = await showDialog<bool>(
     context: context,
-    builder: (dialogContext) => _DriverCancelRideConfirmationDialog(
-      dialogContext: dialogContext,
-    ),
+    builder: (dialogContext) =>
+        _DriverCancelRideConfirmationDialog(dialogContext: dialogContext),
   );
   return confirmed ?? false;
 }

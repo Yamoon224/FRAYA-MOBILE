@@ -107,7 +107,9 @@ class DriverProfileVehicleCard extends StatelessWidget {
                   ),
                   child: Text(
                     '+ ${VehicleUiUtils.rangeLabel(vehicle.secondaryRange!)}',
-                    style: AppTextStyles.buttonSmall.copyWith(color: titleColor),
+                    style: AppTextStyles.buttonSmall.copyWith(
+                      color: titleColor,
+                    ),
                   ),
                 ),
               ],

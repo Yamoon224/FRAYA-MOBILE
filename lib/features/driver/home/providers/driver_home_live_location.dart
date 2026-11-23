@@ -35,7 +35,9 @@ mixin DriverHomeLiveLocation on StateNotifier<DriverHomeState> {
 
   Future<bool> markArrivedForRide(DriverRide ride) {
     final location =
-        state.currentDriverLocation ?? ride.driverLocation ?? ride.pickupLocation;
+        state.currentDriverLocation ??
+        ride.driverLocation ??
+        ride.pickupLocation;
     return markArrived(
       rideId: ride.rideId,
       driverLat: location.latitude,

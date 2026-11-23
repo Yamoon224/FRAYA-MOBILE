@@ -16,7 +16,9 @@ class DriverAuthSessionParser {
   }
 
   static Map<String, dynamic>? buildUserData(Map<String, dynamic> response) {
-    final candidates = DriverAuthSessionCandidateBuilder.buildCandidates(response);
+    final candidates = DriverAuthSessionCandidateBuilder.buildCandidates(
+      response,
+    );
     return DriverAuthSessionValueFinder.normalizeCandidates(
       candidates,
       normalizeStatus: DriverAuthSessionStatusNormalizer.normalize,
@@ -26,24 +28,27 @@ class DriverAuthSessionParser {
   static Map<String, dynamic>? normalizeStoredUserData(
     Map<String, dynamic> userData,
   ) {
-    return DriverAuthSessionValueFinder.normalizeCandidates(
-      [Map<String, dynamic>.from(userData)],
-      normalizeStatus: DriverAuthSessionStatusNormalizer.normalize,
-    );
+    return DriverAuthSessionValueFinder.normalizeCandidates([
+      Map<String, dynamic>.from(userData),
+    ], normalizeStatus: DriverAuthSessionStatusNormalizer.normalize);
   }
 
   static Map<String, dynamic>? extractVehicleSessionPatch(
     Map<String, dynamic> response,
   ) {
-    final candidates = DriverAuthSessionCandidateBuilder.buildCandidates(response);
-    final vehicleId =
-        DriverAuthSessionValueFinder.findVehicleCreationId(candidates);
+    final candidates = DriverAuthSessionCandidateBuilder.buildCandidates(
+      response,
+    );
+    final vehicleId = DriverAuthSessionValueFinder.findVehicleCreationId(
+      candidates,
+    );
     if (vehicleId == null) {
       return null;
     }
 
-    final vehicleStatus =
-        DriverAuthSessionValueFinder.findVehicleStatus(candidates);
+    final vehicleStatus = DriverAuthSessionValueFinder.findVehicleStatus(
+      candidates,
+    );
     return {
       'vehicleId': vehicleId,
       'vehicleStatus': DriverAuthSessionStatusNormalizer.normalize(

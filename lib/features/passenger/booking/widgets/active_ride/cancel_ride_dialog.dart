@@ -12,19 +12,14 @@ class CancelRideDialog {
   static void show(BuildContext context, WidgetRef ref) {
     showDialog<void>(
       context: context,
-      builder: (dialogContext) => _CancelRideDialog(
-        dialogContext: dialogContext,
-        ref: ref,
-      ),
+      builder: (dialogContext) =>
+          _CancelRideDialog(dialogContext: dialogContext, ref: ref),
     );
   }
 }
 
 class _CancelRideDialog extends StatelessWidget {
-  const _CancelRideDialog({
-    required this.dialogContext,
-    required this.ref,
-  });
+  const _CancelRideDialog({required this.dialogContext, required this.ref});
 
   final BuildContext dialogContext;
   final WidgetRef ref;

@@ -32,9 +32,9 @@ class ForgotPasswordNotifier extends StateNotifier<ForgotPasswordState> {
   ForgotPasswordNotifier({
     required ForgotPasswordUsecase forgotPasswordUsecase,
     required ResetPasswordUsecase resetPasswordUsecase,
-  })  : _forgotPasswordUsecase = forgotPasswordUsecase,
-        _resetPasswordUsecase = resetPasswordUsecase,
-        super(const ForgotPasswordState());
+  }) : _forgotPasswordUsecase = forgotPasswordUsecase,
+       _resetPasswordUsecase = resetPasswordUsecase,
+       super(const ForgotPasswordState());
 
   final ForgotPasswordUsecase _forgotPasswordUsecase;
   final ResetPasswordUsecase _resetPasswordUsecase;
@@ -80,11 +80,14 @@ class ForgotPasswordNotifier extends StateNotifier<ForgotPasswordState> {
   }
 }
 
-final forgotPasswordProvider = StateNotifierProvider.autoDispose<
-    ForgotPasswordNotifier, ForgotPasswordState>((ref) {
-  final repository = ForgotPasswordRepository();
-  return ForgotPasswordNotifier(
-    forgotPasswordUsecase: ForgotPasswordUsecase(repository),
-    resetPasswordUsecase: ResetPasswordUsecase(repository),
-  );
-});
+final forgotPasswordProvider =
+    StateNotifierProvider.autoDispose<
+      ForgotPasswordNotifier,
+      ForgotPasswordState
+    >((ref) {
+      final repository = ForgotPasswordRepository();
+      return ForgotPasswordNotifier(
+        forgotPasswordUsecase: ForgotPasswordUsecase(repository),
+        resetPasswordUsecase: ResetPasswordUsecase(repository),
+      );
+    });

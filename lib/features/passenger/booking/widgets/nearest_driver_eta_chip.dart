@@ -20,8 +20,12 @@ class NearestDriverEtaChip extends ConsumerWidget {
       bgColor = context.colors.successBackground;
       textColor = AppColors.successText;
     } else if (minutes <= 7) {
-      bgColor = context.colors.isDark ? const Color(0xFF451A03) : const Color(0xFFFEF3C7);
-      textColor = context.colors.isDark ? const Color(0xFFFBBF24) : const Color(0xFF92400E);
+      bgColor = context.colors.isDark
+          ? const Color(0xFF451A03)
+          : const Color(0xFFFEF3C7);
+      textColor = context.colors.isDark
+          ? const Color(0xFFFBBF24)
+          : const Color(0xFF92400E);
     } else {
       bgColor = context.colors.greyExtraLight;
       textColor = context.colors.textSecondary;

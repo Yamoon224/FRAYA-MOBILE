@@ -10,10 +10,7 @@ import '../../../usecases/usecase.dart';
 import '../auth/driver_auth_failure_mapper.dart';
 
 class UpdateDriverKycParams {
-  const UpdateDriverKycParams({
-    required this.kycId,
-    required this.documents,
-  });
+  const UpdateDriverKycParams({required this.kycId, required this.documents});
 
   final int kycId;
   final Map<DriverKycDocumentType, DriverKycDocumentFile> documents;

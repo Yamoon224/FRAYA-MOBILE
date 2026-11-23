@@ -96,7 +96,8 @@ Map<String, Map<String, dynamic>> _encodeDocuments<T extends Enum>(
   Map<T, DriverKycDocumentFile> documents,
 ) {
   return {
-    for (final entry in documents.entries) entry.key.name: _encodeFile(entry.value),
+    for (final entry in documents.entries)
+      entry.key.name: _encodeFile(entry.value),
   };
 }
 

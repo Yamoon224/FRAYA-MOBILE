@@ -9,7 +9,10 @@ import '../../../usecases/usecase.dart';
 import '../auth/driver_auth_failure_mapper.dart';
 
 class UpdateDriverVehicleSecondaryRangeParams {
-  const UpdateDriverVehicleSecondaryRangeParams({required this.vehicleId, required this.secondaryRange});
+  const UpdateDriverVehicleSecondaryRangeParams({
+    required this.vehicleId,
+    required this.secondaryRange,
+  });
 
   final int vehicleId;
 
@@ -18,7 +21,8 @@ class UpdateDriverVehicleSecondaryRangeParams {
 }
 
 class UpdateDriverVehicleSecondaryRangeUseCase
-    extends UseCase<Map<String, dynamic>, UpdateDriverVehicleSecondaryRangeParams> {
+    extends
+        UseCase<Map<String, dynamic>, UpdateDriverVehicleSecondaryRangeParams> {
   UpdateDriverVehicleSecondaryRangeUseCase(this._repository);
 
   final DriverVehicleRepository _repository;

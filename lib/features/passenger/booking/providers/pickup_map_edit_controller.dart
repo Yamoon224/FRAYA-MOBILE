@@ -218,7 +218,8 @@ class MapAddressEditController extends StateNotifier<MapAddressEditState> {
       state.draftAddress ?? '',
     );
     final address = _trimToNull(normalizedAddress) ?? rawName;
-    final resolvedPlaceId = _trimToNull(state.draftPlaceId) ??
+    final resolvedPlaceId =
+        _trimToNull(state.draftPlaceId) ??
         'manual_map_${DateTime.now().millisecondsSinceEpoch}';
     final place = PlaceDetails(
       placeId: resolvedPlaceId,

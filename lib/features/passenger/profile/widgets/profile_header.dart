@@ -109,27 +109,27 @@ class _Avatar extends StatelessWidget {
                 ),
               )
             : resolvedUrl == null
-                ? const Center(
+            ? const Center(
+                child: Icon(
+                  Icons.person_outline,
+                  size: 50,
+                  color: Colors.black87,
+                ),
+              )
+            : CachedNetworkImage(
+                imageUrl: resolvedUrl,
+                key: ValueKey(resolvedUrl),
+                fit: BoxFit.cover,
+                errorWidget: (_, _, _) {
+                  return const Center(
                     child: Icon(
                       Icons.person_outline,
                       size: 50,
                       color: Colors.black87,
                     ),
-                  )
-                : CachedNetworkImage(
-                    imageUrl: resolvedUrl,
-                    key: ValueKey(resolvedUrl),
-                    fit: BoxFit.cover,
-                    errorWidget: (_, _, _) {
-                      return const Center(
-                        child: Icon(
-                          Icons.person_outline,
-                          size: 50,
-                          color: Colors.black87,
-                        ),
-                      );
-                    },
-                  ),
+                  );
+                },
+              ),
       ),
     );
   }

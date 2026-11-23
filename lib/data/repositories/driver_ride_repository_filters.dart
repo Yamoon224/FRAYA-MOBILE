@@ -13,14 +13,17 @@ const _driverHistoryStatuses = {
 List<DriverRide> filterDriverHistoryRidesFromRaw(
   List<Map<String, dynamic>> rawRides,
 ) {
-  final rides = rawRides.where((map) {
-    final status =
-        (map['statusRace'] ?? map['status'] ?? map['rideStatus'] ?? '')
-            .toString()
-            .trim()
-            .toUpperCase();
-    return _driverHistoryStatuses.contains(status);
-  }).map(DriverRide.fromMap).toList();
+  final rides = rawRides
+      .where((map) {
+        final status =
+            (map['statusRace'] ?? map['status'] ?? map['rideStatus'] ?? '')
+                .toString()
+                .trim()
+                .toUpperCase();
+        return _driverHistoryStatuses.contains(status);
+      })
+      .map(DriverRide.fromMap)
+      .toList();
   rides.sort(compareDriverRidesByHistoryDate);
   return rides;
 }

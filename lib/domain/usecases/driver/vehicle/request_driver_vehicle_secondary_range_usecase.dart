@@ -22,7 +22,11 @@ class RequestDriverVehicleSecondaryRangeParams {
 }
 
 class RequestDriverVehicleSecondaryRangeUseCase
-    extends UseCase<Map<String, dynamic>, RequestDriverVehicleSecondaryRangeParams> {
+    extends
+        UseCase<
+          Map<String, dynamic>,
+          RequestDriverVehicleSecondaryRangeParams
+        > {
   RequestDriverVehicleSecondaryRangeUseCase(this._repository);
 
   final DriverVehicleRepository _repository;

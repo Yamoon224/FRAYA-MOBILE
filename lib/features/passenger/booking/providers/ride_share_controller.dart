@@ -17,10 +17,7 @@ class RideShareFeedback {
 }
 
 class RideShareState {
-  const RideShareState({
-    this.isSubmitting = false,
-    this.errorMessage,
-  });
+  const RideShareState({this.isSubmitting = false, this.errorMessage});
 
   final bool isSubmitting;
   final String? errorMessage;
@@ -52,9 +49,9 @@ class RideShareController extends Notifier<RideShareState> {
 
     state = state.copyWith(isSubmitting: true, errorMessage: null);
 
-    final linkResult = await ref.read(createRideShareLinkUseCaseProvider).call(
-          CreateRideShareLinkParams(rideId: rideId),
-        );
+    final linkResult = await ref
+        .read(createRideShareLinkUseCaseProvider)
+        .call(CreateRideShareLinkParams(rideId: rideId));
     final link = linkResult.fold((_) => null, (value) => value);
     if (link == null) {
       return _finish(_setError('Impossible de generer le lien de suivi.'));

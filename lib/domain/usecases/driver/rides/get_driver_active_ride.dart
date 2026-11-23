@@ -9,10 +9,7 @@ import '../../../usecases/usecase.dart';
 import 'driver_ride_failure_mapper.dart';
 
 class GetDriverActiveRideParams {
-  const GetDriverActiveRideParams({
-    required this.driverId,
-    this.rideId,
-  });
+  const GetDriverActiveRideParams({required this.driverId, this.rideId});
 
   final int driverId;
   final String? rideId;

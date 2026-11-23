@@ -83,13 +83,17 @@ void animateFitBounds(
 }) {
   if (!mounted || mapController == null) return;
   final southWest = LatLng(
-    origin.latitude < destination.latitude ? origin.latitude : destination.latitude,
+    origin.latitude < destination.latitude
+        ? origin.latitude
+        : destination.latitude,
     origin.longitude < destination.longitude
         ? origin.longitude
         : destination.longitude,
   );
   final northEast = LatLng(
-    origin.latitude > destination.latitude ? origin.latitude : destination.latitude,
+    origin.latitude > destination.latitude
+        ? origin.latitude
+        : destination.latitude,
     origin.longitude > destination.longitude
         ? origin.longitude
         : destination.longitude,

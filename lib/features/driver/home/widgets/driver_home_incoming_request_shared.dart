@@ -29,7 +29,9 @@ class DismissedRequestState extends StatelessWidget {
         const SizedBox(height: AppTheme.spacingSm),
         Text(
           'Toutes les demandes visibles ont ete masquees localement pour cette session.',
-          style: AppTextStyles.body.copyWith(color: context.colors.textSecondary),
+          style: AppTextStyles.body.copyWith(
+            color: context.colors.textSecondary,
+          ),
         ),
         const Spacer(),
         FrayaButton(

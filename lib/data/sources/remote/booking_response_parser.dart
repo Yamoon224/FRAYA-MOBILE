@@ -50,12 +50,13 @@ class BookingResponseParser {
     if (unwrapped is List) return _extractActiveFromList(unwrapped);
     if (unwrapped is Map && unwrapped.isNotEmpty) {
       final map = Map<String, dynamic>.from(unwrapped);
-      final id = (map['id'] ??
-              map['rideId'] ??
-              map['courseId'] ??
-              map['sidRace'] ??
-              '')
-          .toString();
+      final id =
+          (map['id'] ??
+                  map['rideId'] ??
+                  map['courseId'] ??
+                  map['sidRace'] ??
+                  '')
+              .toString();
       if (id.isEmpty) return null;
       return map;
     }
@@ -64,13 +65,14 @@ class BookingResponseParser {
 
   /// Vérifie si une course est encore active (non terminée/annulée).
   static bool isActiveRide(Map<String, dynamic> ride) {
-    final status = (ride['statusRace'] ??
-            ride['status'] ??
-            ride['rideStatus'] ??
-            ride['courseStatus'] ??
-            '')
-        .toString()
-        .toUpperCase();
+    final status =
+        (ride['statusRace'] ??
+                ride['status'] ??
+                ride['rideStatus'] ??
+                ride['courseStatus'] ??
+                '')
+            .toString()
+            .toUpperCase();
     return status != 'COMPLETED' &&
         status != 'FINISHED' &&
         status != 'CANCELLED' &&

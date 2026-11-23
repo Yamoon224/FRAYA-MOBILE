@@ -8,10 +8,7 @@ import '../usecase.dart';
 import 'booking_failure_mapper.dart';
 
 class CancelRideParams {
-  const CancelRideParams({
-    required this.rideId,
-    this.reason,
-  });
+  const CancelRideParams({required this.rideId, this.reason});
 
   final String rideId;
   final String? reason;

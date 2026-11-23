@@ -8,10 +8,7 @@ import '../../usecase.dart';
 import '../rides/driver_ride_failure_mapper.dart';
 
 class WithdrawDriverWalletParams {
-  const WithdrawDriverWalletParams({
-    required this.amount,
-    this.walletId,
-  });
+  const WithdrawDriverWalletParams({required this.amount, this.walletId});
 
   final double amount;
   final String? walletId;

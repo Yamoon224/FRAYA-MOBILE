@@ -80,7 +80,9 @@ class _PaymentTile extends StatelessWidget {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                color: isSelected ? const Color(0xFFD4A843) : context.colors.greyExtraLight,
+                color: isSelected
+                    ? const Color(0xFFD4A843)
+                    : context.colors.greyExtraLight,
                 shape: BoxShape.circle,
               ),
               child: Icon(method.icon, color: context.colors.textPrimary),
@@ -97,14 +99,22 @@ class _PaymentTile extends StatelessWidget {
               width: 28,
               height: 28,
               decoration: BoxDecoration(
-                color: isSelected ? const Color(0xFFD4A843) : Colors.transparent,
+                color: isSelected
+                    ? const Color(0xFFD4A843)
+                    : Colors.transparent,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: isSelected ? const Color(0xFFD4A843) : context.colors.border,
+                  color: isSelected
+                      ? const Color(0xFFD4A843)
+                      : context.colors.border,
                 ),
               ),
               child: isSelected
-                  ? Icon(Icons.check_rounded, size: 18, color: context.colors.textPrimary)
+                  ? Icon(
+                      Icons.check_rounded,
+                      size: 18,
+                      color: context.colors.textPrimary,
+                    )
                   : null,
             ),
           ],

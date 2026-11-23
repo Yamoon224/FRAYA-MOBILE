@@ -15,4 +15,3 @@ enum PaymentMethod {
 final selectedPaymentMethodProvider = StateProvider<PaymentMethod>(
   (_) => PaymentMethod.cash,
 );
-

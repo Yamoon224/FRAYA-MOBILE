@@ -85,7 +85,9 @@ class _PreferenceTile extends StatelessWidget {
       ),
       subtitle: Text(
         subtitle,
-        style: AppTextStyles.small.copyWith(color: context.colors.textSecondary),
+        style: AppTextStyles.small.copyWith(
+          color: context.colors.textSecondary,
+        ),
       ),
     );
   }

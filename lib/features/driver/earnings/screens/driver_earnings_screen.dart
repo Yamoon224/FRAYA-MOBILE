@@ -438,9 +438,7 @@ class _PeriodTabs extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   gradient: isSelected ? AppColors.goldGradient : null,
-                  color: isSelected
-                      ? null
-                      : context.colors.surfaceElevated,
+                  color: isSelected ? null : context.colors.surfaceElevated,
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: isSelected ? AppColors.shadowYellowSm : null,
                 ),
@@ -552,10 +550,7 @@ class _CircleIconButton extends StatelessWidget {
         boxShadow: isDark ? null : AppColors.shadowMd,
       ),
       child: IconButton(
-        icon: Icon(
-          icon,
-          color: context.colors.textPrimary,
-        ),
+        icon: Icon(icon, color: context.colors.textPrimary),
         onPressed: onPressed,
       ),
     );

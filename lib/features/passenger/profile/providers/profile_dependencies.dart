@@ -20,11 +20,12 @@ final profileRepositoryProvider = Provider<PassengerProfileRepository>((ref) {
   return PassengerProfileRepositoryImpl(remoteDataSource: remoteDataSource);
 });
 
-final getPassengerProfileUseCaseProvider =
-    Provider<GetPassengerProfileUseCase>((ref) {
-      final repository = ref.watch(profileRepositoryProvider);
-      return GetPassengerProfileUseCase(repository);
-    });
+final getPassengerProfileUseCaseProvider = Provider<GetPassengerProfileUseCase>(
+  (ref) {
+    final repository = ref.watch(profileRepositoryProvider);
+    return GetPassengerProfileUseCase(repository);
+  },
+);
 
 final updatePassengerProfileUseCaseProvider =
     Provider<UpdatePassengerProfileUseCase>((ref) {
@@ -42,11 +43,12 @@ final profilePhotoPickerProvider = Provider<ProfilePhotoPicker>((ref) {
   return ProfilePhotoPicker();
 });
 
-final sendPhoneChangeOtpUseCaseProvider =
-    Provider<SendPhoneChangeOtpUseCase>((ref) {
-      final repository = ref.watch(profileRepositoryProvider);
-      return SendPhoneChangeOtpUseCase(repository);
-    });
+final sendPhoneChangeOtpUseCaseProvider = Provider<SendPhoneChangeOtpUseCase>((
+  ref,
+) {
+  final repository = ref.watch(profileRepositoryProvider);
+  return SendPhoneChangeOtpUseCase(repository);
+});
 
 final changePassengerPhoneUseCaseProvider =
     Provider<ChangePassengerPhoneUseCase>((ref) {

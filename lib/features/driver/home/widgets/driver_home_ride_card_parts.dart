@@ -159,7 +159,9 @@ class DriverHomeRideAddressRow extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: AppTextStyles.body.copyWith(color: context.colors.textPrimary),
+            style: AppTextStyles.body.copyWith(
+              color: context.colors.textPrimary,
+            ),
           ),
         ),
       ],

@@ -33,7 +33,9 @@ class ProfileMenuItem extends StatelessWidget {
           children: [
             Icon(
               icon,
-              color: isDestructive ? AppColors.error : context.colors.textPrimary,
+              color: isDestructive
+                  ? AppColors.error
+                  : context.colors.textPrimary,
               size: 22,
             ),
             const SizedBox(width: 16),
@@ -42,7 +44,9 @@ class ProfileMenuItem extends StatelessWidget {
                 title,
                 style: AppTextStyles.body.copyWith(
                   fontWeight: FontWeight.w500,
-                  color: isDestructive ? AppColors.error : context.colors.textPrimary,
+                  color: isDestructive
+                      ? AppColors.error
+                      : context.colors.textPrimary,
                 ),
               ),
             ),

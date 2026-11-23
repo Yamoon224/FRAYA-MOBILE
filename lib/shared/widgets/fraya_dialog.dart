@@ -42,9 +42,7 @@ class FrayaDialog extends StatelessWidget {
             boxShadow: AppColors.shadowLg,
           ),
           child: Padding(
-            padding:
-                padding ??
-                EdgeInsets.fromLTRB(hPad, 32, hPad, 24),
+            padding: padding ?? EdgeInsets.fromLTRB(hPad, 32, hPad, 24),
             child: child,
           ),
         ),

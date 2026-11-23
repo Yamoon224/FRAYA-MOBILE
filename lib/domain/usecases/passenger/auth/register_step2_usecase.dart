@@ -25,7 +25,10 @@ class RegisterStep2Usecase extends UseCase<void, RegisterStep2Params> {
   @override
   Future<Either<Failure, void>> call(RegisterStep2Params params) async {
     try {
-      await _repository.registerStep2(params.phoneNumber, params.verificationCode);
+      await _repository.registerStep2(
+        params.phoneNumber,
+        params.verificationCode,
+      );
       return right(null);
     } catch (error) {
       return left(mapAuthException(error));

@@ -37,8 +37,7 @@ class DriverHomeLiveStatsTracker {
   DriverHomeState applyTo(DriverHomeState state, {DateTime? now}) {
     final timestamp = now ?? DateTime.now();
     _resetIfNeeded(timestamp);
-    final liveOnlineDuration =
-        _onlineSince == null
+    final liveOnlineDuration = _onlineSince == null
         ? _onlineDuration
         : _onlineDuration + timestamp.difference(_onlineSince!);
     final knownCompletedRides = _sortedRides(_knownCompletedRides.values);

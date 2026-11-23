@@ -29,7 +29,8 @@ class DriverVehicleRangesArgs {
       other.currentSecondaryRange == currentSecondaryRange;
 
   @override
-  int get hashCode => Object.hash(vehicleId, primaryRange, currentSecondaryRange);
+  int get hashCode =>
+      Object.hash(vehicleId, primaryRange, currentSecondaryRange);
 }
 
 /// Issue d'un envoi réussi.
@@ -63,7 +64,8 @@ class DriverVehicleRangesState {
   /// Une gamme supérieure à la principale exige les photos et une revue par un administrateur.
   bool get requiresReview =>
       selectedSecondaryRange != null &&
-      vehicleRangeLevel(selectedSecondaryRange) > vehicleRangeLevel(primaryRange);
+      vehicleRangeLevel(selectedSecondaryRange) >
+          vehicleRangeLevel(primaryRange);
 
   bool get hasChange => selectedSecondaryRange != currentSecondaryRange;
 

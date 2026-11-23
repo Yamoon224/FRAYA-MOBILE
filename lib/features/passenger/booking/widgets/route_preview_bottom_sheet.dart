@@ -98,8 +98,9 @@ class RoutePreviewBottomSheet extends StatelessWidget {
       largePhone: 0.20,
       tablet: 0.18,
     );
-    final initialChildSize =
-        isActiveRideSheet ? activeRideDefaultSize : bookingSheetDefaultSize;
+    final initialChildSize = isActiveRideSheet
+        ? activeRideDefaultSize
+        : bookingSheetDefaultSize;
     final snapSizes = isActiveRideSheet
         ? <double>[activeRideDefaultSize]
         : <double>[bookingSheetDefaultSize];

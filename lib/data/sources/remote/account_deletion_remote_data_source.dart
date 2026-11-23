@@ -18,7 +18,9 @@ class AccountDeletionRemoteDataSource {
       final data = response.data;
       if (data is Map && data['success'] == false) {
         throw ServerException(
-          message: data['message']?.toString() ?? 'Impossible de supprimer le compte.',
+          message:
+              data['message']?.toString() ??
+              'Impossible de supprimer le compte.',
           statusCode: (data['statusCode'] as num?)?.toInt(),
         );
       }

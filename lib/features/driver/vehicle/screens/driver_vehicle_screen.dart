@@ -172,7 +172,8 @@ class _DriverVehicleScreenState extends ConsumerState<DriverVehicleScreen> {
                         colorController: _colorController,
                         licensePlateController: _licensePlateController,
                         selectedRange: formState.selectedRange,
-                        selectedSecondaryRange: formState.selectedSecondaryRange,
+                        selectedSecondaryRange:
+                            formState.selectedSecondaryRange,
                         onSecondaryRangeChanged: ref
                             .read(driverVehicleFormProvider.notifier)
                             .setSecondaryRange,
@@ -225,10 +226,9 @@ class _DriverVehicleScreenState extends ConsumerState<DriverVehicleScreen> {
                   ] else ...[
                     FrayaButton(
                       label: 'Suivant',
-                      onPressed:
-                          canGoNextStep && !formState.isSubmitting
-                              ? _goToDocuments
-                              : null,
+                      onPressed: canGoNextStep && !formState.isSubmitting
+                          ? _goToDocuments
+                          : null,
                     ),
                     const SizedBox(height: AppTheme.spacingSm),
                     FrayaButton(
@@ -284,9 +284,7 @@ class _DriverVehicleScreenState extends ConsumerState<DriverVehicleScreen> {
                       onPressed: formState.isSubmitting
                           ? null
                           : viewData.isEditable
-                          ? ref
-                                .read(driverVehicleFormProvider.notifier)
-                                .submit
+                          ? ref.read(driverVehicleFormProvider.notifier).submit
                           : ref
                                 .read(driverAuthProvider.notifier)
                                 .refreshProfile,
@@ -311,8 +309,9 @@ class _DriverVehicleScreenState extends ConsumerState<DriverVehicleScreen> {
   }
 
   Future<void> _pickDocument(DriverVehicleDocumentType type) async {
-    final cameraAvailable =
-        ImagePicker().supportsImageSource(ImageSource.camera);
+    final cameraAvailable = ImagePicker().supportsImageSource(
+      ImageSource.camera,
+    );
     if (!mounted) return;
 
     final source = await DriverDocumentSourceSheet.show(

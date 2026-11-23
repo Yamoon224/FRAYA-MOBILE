@@ -31,8 +31,7 @@ class DriverHistoryFilterBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(driverHistoryFilterControllerProvider);
-    final controller =
-        ref.read(driverHistoryFilterControllerProvider.notifier);
+    final controller = ref.read(driverHistoryFilterControllerProvider.notifier);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isCompact = context.layoutTier == LayoutTier.compact;
 
@@ -42,8 +41,7 @@ class DriverHistoryFilterBar extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _QuickFilterRow(
-            selected:
-                state.customRange != null ? null : state.quickFilter,
+            selected: state.customRange != null ? null : state.quickFilter,
             onSelected: controller.setQuickFilter,
             isCompact: isCompact,
             isDark: isDark,
@@ -199,8 +197,7 @@ class _PeriodButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         height: 44,
-        padding:
-            const EdgeInsets.symmetric(horizontal: AppTheme.spacingMd),
+        padding: const EdgeInsets.symmetric(horizontal: AppTheme.spacingMd),
         decoration: BoxDecoration(
           color: bgColor,
           borderRadius: BorderRadius.circular(AppTheme.radiusMd),
@@ -215,11 +212,7 @@ class _PeriodButton extends StatelessWidget {
                 style: AppTextStyles.small.copyWith(color: textColor),
               ),
             ),
-            Icon(
-              Icons.chevron_right_rounded,
-              size: 18,
-              color: iconColor,
-            ),
+            Icon(Icons.chevron_right_rounded, size: 18, color: iconColor),
           ],
         ),
       ),
@@ -246,8 +239,7 @@ class _RangeChip extends StatelessWidget {
 
     return Container(
       height: 36,
-      padding:
-          const EdgeInsets.symmetric(horizontal: AppTheme.spacingSm),
+      padding: const EdgeInsets.symmetric(horizontal: AppTheme.spacingSm),
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(18),
@@ -269,11 +261,7 @@ class _RangeChip extends StatelessWidget {
           GestureDetector(
             onTap: onDeleted,
             behavior: HitTestBehavior.opaque,
-            child: Icon(
-              Icons.close_rounded,
-              size: 14,
-              color: textColor,
-            ),
+            child: Icon(Icons.close_rounded, size: 14, color: textColor),
           ),
         ],
       ),

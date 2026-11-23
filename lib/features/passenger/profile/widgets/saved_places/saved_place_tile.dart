@@ -58,61 +58,67 @@ class SavedPlaceTile extends ConsumerWidget {
                     .setPlace(address.place);
               },
         child: Container(
-        margin: const EdgeInsets.symmetric(
-          horizontal: AppTheme.spacingLg,
-          vertical: 6,
-        ),
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: context.colors.greyExtraLight.withValues(alpha: 0.3),
-          borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-        ),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: context.colors.surface,
-                shape: BoxShape.circle,
+          margin: const EdgeInsets.symmetric(
+            horizontal: AppTheme.spacingLg,
+            vertical: 6,
+          ),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: context.colors.greyExtraLight.withValues(alpha: 0.3),
+            borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: context.colors.surface,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  getIcon(),
+                  color: const Color(0xFFD4A843),
+                  size: 20,
+                ),
               ),
-              child: Icon(
-                getIcon(),
-                color: const Color(0xFFD4A843),
-                size: 20,
-              ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    address.label,
-                    style: AppTextStyles.body.copyWith(
-                      fontWeight: FontWeight.w600,
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      address.label,
+                      style: AppTextStyles.body.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  ),
-                  Text(
-                    address.place.address,
-                    style: AppTextStyles.xs.copyWith(
-                      color: context.colors.textSecondary,
+                    Text(
+                      address.place.address,
+                      style: AppTextStyles.xs.copyWith(
+                        color: context.colors.textSecondary,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  ],
+                ),
+              ),
+              if (isEditMode)
+                IconButton(
+                  icon: const Icon(
+                    Icons.delete_outline,
+                    color: AppColors.error,
+                    size: 20,
                   ),
-                ],
-              ),
-            ),
-            if (isEditMode)
-              IconButton(
-                icon: const Icon(Icons.delete_outline, color: AppColors.error, size: 20),
-                onPressed: () {
-                  ref.read(savedPlacesNotifierProvider.notifier).remove(address.id);
-                },
-              ),
-          ],
+                  onPressed: () {
+                    ref
+                        .read(savedPlacesNotifierProvider.notifier)
+                        .remove(address.id);
+                  },
+                ),
+            ],
+          ),
         ),
-      ),
       ),
     );
   }

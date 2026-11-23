@@ -14,18 +14,20 @@ final driverProfileRemoteDataSourceProvider =
       return DriverProfileRemoteDataSource();
     });
 
-final driverProfileRepositoryProvider =
-    Provider<DriverProfileRepository>((ref) {
-      final ds = ref.watch(driverProfileRemoteDataSourceProvider);
-      return DriverProfileRepositoryImpl(remoteDataSource: ds);
-    });
+final driverProfileRepositoryProvider = Provider<DriverProfileRepository>((
+  ref,
+) {
+  final ds = ref.watch(driverProfileRemoteDataSourceProvider);
+  return DriverProfileRepositoryImpl(remoteDataSource: ds);
+});
 
-final updateDriverProfileUseCaseProvider =
-    Provider<UpdateDriverProfileUseCase>((ref) {
-      return UpdateDriverProfileUseCase(
-        ref.watch(driverProfileRepositoryProvider),
-      );
-    });
+final updateDriverProfileUseCaseProvider = Provider<UpdateDriverProfileUseCase>(
+  (ref) {
+    return UpdateDriverProfileUseCase(
+      ref.watch(driverProfileRepositoryProvider),
+    );
+  },
+);
 
 final updateDriverProfilePhotoUseCaseProvider =
     Provider<UpdateDriverProfilePhotoUseCase>((ref) {
@@ -41,12 +43,11 @@ final sendDriverPhoneChangeOtpUseCaseProvider =
       );
     });
 
-final changeDriverPhoneUseCaseProvider =
-    Provider<ChangeDriverPhoneUseCase>((ref) {
-      return ChangeDriverPhoneUseCase(
-        ref.watch(driverProfileRepositoryProvider),
-      );
-    });
+final changeDriverPhoneUseCaseProvider = Provider<ChangeDriverPhoneUseCase>((
+  ref,
+) {
+  return ChangeDriverPhoneUseCase(ref.watch(driverProfileRepositoryProvider));
+});
 
 final driverProfilePhotoPickerProvider = Provider<ProfilePhotoPicker>((ref) {
   return ProfilePhotoPicker();

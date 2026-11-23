@@ -127,7 +127,8 @@ class _FrayaMapState extends ConsumerState<FrayaMap> {
             target: target,
             zoom: widget.initialZoom,
           ),
-          style: widget.mapStyle ??
+          style:
+              widget.mapStyle ??
               (Theme.of(context).brightness == Brightness.dark
                   ? frayaMapDarkStyle
                   : frayaMapDefaultStyle),

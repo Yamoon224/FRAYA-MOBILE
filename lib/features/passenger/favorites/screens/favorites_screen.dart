@@ -104,7 +104,10 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppTheme.spacingMd),
-      child: Text(title, style: AppTextStyles.h4.copyWith(color: context.colors.textSecondary)),
+      child: Text(
+        title,
+        style: AppTextStyles.h4.copyWith(color: context.colors.textSecondary),
+      ),
     );
   }
 }
@@ -227,12 +230,16 @@ class _EmptyState extends StatelessWidget {
           const SizedBox(height: AppTheme.spacingLg),
           Text(
             'Aucun favori pour l\'instant',
-            style: AppTextStyles.h4.copyWith(color: context.colors.textSecondary),
+            style: AppTextStyles.h4.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
           const SizedBox(height: 8),
           Text(
             'Ajoutez des destinations depuis la recherche\nou en fin de course.',
-            style: AppTextStyles.small.copyWith(color: context.colors.textSecondary),
+            style: AppTextStyles.small.copyWith(
+              color: context.colors.textSecondary,
+            ),
             textAlign: TextAlign.center,
           ),
         ],

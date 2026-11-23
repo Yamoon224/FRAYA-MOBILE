@@ -14,10 +14,11 @@ class AddressSearchSheetFocusRequest {
   final bool selectAllOnFocus;
 }
 
-final addressSearchSheetFocusControllerProvider = StateNotifierProvider<
-  AddressSearchSheetFocusController,
-  AddressSearchSheetFocusRequest?
->((ref) => AddressSearchSheetFocusController());
+final addressSearchSheetFocusControllerProvider =
+    StateNotifierProvider<
+      AddressSearchSheetFocusController,
+      AddressSearchSheetFocusRequest?
+    >((ref) => AddressSearchSheetFocusController());
 
 class AddressSearchSheetFocusController
     extends StateNotifier<AddressSearchSheetFocusRequest?> {
@@ -25,10 +26,7 @@ class AddressSearchSheetFocusController
 
   int _nextRequestId = 0;
 
-  void requestFocus(
-    SearchType target, {
-    bool selectAllOnFocus = true,
-  }) {
+  void requestFocus(SearchType target, {bool selectAllOnFocus = true}) {
     _nextRequestId++;
     state = AddressSearchSheetFocusRequest(
       requestId: _nextRequestId,

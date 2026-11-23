@@ -23,10 +23,9 @@ class PassengerSecurityScreen extends ConsumerWidget {
     return AccountSecurityScreen(
       isSubmitting: state.isSubmitting,
       onSubmit: (oldPassword, newPassword) {
-        return ref.read(passengerSecurityProvider.notifier).changePassword(
-          oldPassword: oldPassword,
-          newPassword: newPassword,
-        );
+        return ref
+            .read(passengerSecurityProvider.notifier)
+            .changePassword(oldPassword: oldPassword, newPassword: newPassword);
       },
     );
   }

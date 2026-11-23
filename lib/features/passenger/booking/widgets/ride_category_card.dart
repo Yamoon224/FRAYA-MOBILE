@@ -31,10 +31,14 @@ class RideCategoryCard extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: AppTheme.spacingMd),
             padding: const EdgeInsets.all(AppTheme.spacingMd),
             decoration: BoxDecoration(
-              color: isSelected ? context.colors.surfacePressed : context.colors.surface,
+              color: isSelected
+                  ? context.colors.surfacePressed
+                  : context.colors.surface,
               borderRadius: BorderRadius.circular(AppTheme.radiusLg),
               border: Border.all(
-                color: isSelected ? AppColors.primaryDark : context.colors.border,
+                color: isSelected
+                    ? AppColors.primaryDark
+                    : context.colors.border,
                 width: isSelected ? 1.5 : 1,
               ),
               boxShadow: isSelected
@@ -103,7 +107,9 @@ class _CategoryInfo extends StatelessWidget {
           category.description,
           maxLines: compact ? 2 : 3,
           overflow: TextOverflow.ellipsis,
-          style: AppTextStyles.small.copyWith(color: context.colors.textSecondary),
+          style: AppTextStyles.small.copyWith(
+            color: context.colors.textSecondary,
+          ),
         ),
         const SizedBox(height: 6),
         Wrap(
@@ -183,7 +189,9 @@ class _PriceAndBadge extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.h3.copyWith(
-            color: isSelected ? AppColors.primaryDark : context.colors.textPrimary,
+            color: isSelected
+                ? AppColors.primaryDark
+                : context.colors.textPrimary,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -207,7 +215,12 @@ class _MetaItem extends StatelessWidget {
       children: [
         Icon(icon, size: 15, color: context.colors.textTertiary),
         const SizedBox(width: 3),
-        Text(text, style: AppTextStyles.small.copyWith(color: context.colors.textTertiary)),
+        Text(
+          text,
+          style: AppTextStyles.small.copyWith(
+            color: context.colors.textTertiary,
+          ),
+        ),
       ],
     );
   }

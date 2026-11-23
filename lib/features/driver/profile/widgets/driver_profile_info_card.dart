@@ -25,9 +25,7 @@ class DriverProfileInfoCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.colors.surface,
         borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-        border: Border.all(
-          color: context.colors.greyLight,
-        ),
+        border: Border.all(color: context.colors.greyLight),
       ),
       child: Column(
         children: [
@@ -97,9 +95,6 @@ class _InfoRow extends StatelessWidget {
 class _DividerLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Divider(
-      height: 1,
-      color: context.colors.greyLight,
-    );
+    return Divider(height: 1, color: context.colors.greyLight);
   }
 }

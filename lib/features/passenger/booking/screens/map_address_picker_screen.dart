@@ -41,8 +41,9 @@ class _MapAddressPickerScreenState
     _cameraCenter = widget.initialPosition;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final controller = ref
-          .read(mapAddressEditControllerProvider(widget.target).notifier);
+      final controller = ref.read(
+        mapAddressEditControllerProvider(widget.target).notifier,
+      );
       _editController = controller;
       controller.enterEditMode(widget.initialPosition);
     });
@@ -91,8 +92,9 @@ class _MapAddressPickerScreenState
 
   @override
   Widget build(BuildContext context) {
-    final editState =
-        ref.watch(mapAddressEditControllerProvider(widget.target));
+    final editState = ref.watch(
+      mapAddressEditControllerProvider(widget.target),
+    );
     final isDestination = widget.target == SearchType.destination;
     final title = isDestination
         ? 'Ajuster la destination'
@@ -213,9 +215,7 @@ class _MapAddressPickerScreenState
                             const SizedBox(
                               width: 14,
                               height: 14,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                              ),
+                              child: CircularProgressIndicator(strokeWidth: 2),
                             ),
                             const SizedBox(width: 8),
                             Expanded(
@@ -241,7 +241,8 @@ class _MapAddressPickerScreenState
                       SizedBox(
                         width: double.infinity,
                         child: FilledButton(
-                          onPressed: (editState.isResolvingAddress ||
+                          onPressed:
+                              (editState.isResolvingAddress ||
                                   editState.isDragging)
                               ? null
                               : _confirm,

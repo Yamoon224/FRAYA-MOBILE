@@ -14,7 +14,8 @@ class LoginDriverParams {
   final String password;
 }
 
-class LoginDriverUseCase extends UseCase<Map<String, dynamic>, LoginDriverParams> {
+class LoginDriverUseCase
+    extends UseCase<Map<String, dynamic>, LoginDriverParams> {
   LoginDriverUseCase(this._repository);
 
   final DriverAuthRepository _repository;

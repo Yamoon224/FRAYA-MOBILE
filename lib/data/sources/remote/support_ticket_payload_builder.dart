@@ -22,7 +22,9 @@ abstract final class SupportTicketPayloadBuilder {
   }) {
     final mapping = _mappingByCategory[category] ?? _defaultMapping;
     final effectiveType = overrideType ?? mapping.type;
-    final normalizedCategory = category.trim().isEmpty ? 'Autre' : category.trim();
+    final normalizedCategory = category.trim().isEmpty
+        ? 'Autre'
+        : category.trim();
     final normalizedDescription = _normalizeDescription(
       category: normalizedCategory,
       description: description,
@@ -62,10 +64,7 @@ abstract final class SupportTicketPayloadBuilder {
       type: 'ROUTE',
       priority: 'MEDIUM',
     ),
-    'Prix incorrect': _SupportTicketMapping(
-      type: 'PRICE',
-      priority: 'MEDIUM',
-    ),
+    'Prix incorrect': _SupportTicketMapping(type: 'PRICE', priority: 'MEDIUM'),
     'Chauffeur en retard': _SupportTicketMapping(
       type: 'DELAY',
       priority: 'LOW',

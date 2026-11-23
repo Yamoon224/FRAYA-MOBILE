@@ -149,8 +149,7 @@ class _DriverKycScreenState extends ConsumerState<DriverKycScreen> {
                 ] else ...[
                   DriverKycSectionCard(
                     title: 'Documents chauffeur',
-                    subtitle:
-                        'Permis et casier judiciaire.',
+                    subtitle: 'Permis et casier judiciaire.',
                     children: _buildSectionTiles(
                       documents: driverKycDriverDocuments,
                       isSubmitting: formState.isSubmitting,
@@ -217,8 +216,9 @@ class _DriverKycScreenState extends ConsumerState<DriverKycScreen> {
   }
 
   Future<void> _pickDocument(DriverKycDocumentType type) async {
-    final cameraAvailable =
-        ImagePicker().supportsImageSource(ImageSource.camera);
+    final cameraAvailable = ImagePicker().supportsImageSource(
+      ImageSource.camera,
+    );
     if (!mounted) return;
 
     final source = await DriverDocumentSourceSheet.show(
@@ -235,10 +235,7 @@ class _DriverKycScreenState extends ConsumerState<DriverKycScreen> {
       document = await picker.pick(source);
     } catch (_) {
       if (mounted) {
-        AppSnackBar.showError(
-          context,
-          'Impossible d\'accéder à la caméra.',
-        );
+        AppSnackBar.showError(context, 'Impossible d\'accéder à la caméra.');
       }
       return;
     }
@@ -437,7 +434,9 @@ class _RejectedReviewCard extends StatelessWidget {
           const SizedBox(height: AppTheme.spacingSm),
           Text(
             message,
-            style: AppTextStyles.body.copyWith(color: context.colors.textSecondary),
+            style: AppTextStyles.body.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
           const SizedBox(height: AppTheme.spacingMd),
           FrayaButton(
@@ -500,7 +499,9 @@ class _PendingReviewCard extends StatelessWidget {
           const SizedBox(height: AppTheme.spacingSm),
           Text(
             'Vous ne pouvez pas encore accéder à l\'étape véhicule ou au home chauffeur tant que le KYC reste en attente.',
-            style: AppTextStyles.body.copyWith(color: context.colors.textSecondary),
+            style: AppTextStyles.body.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
           const SizedBox(height: AppTheme.spacingMd),
           FrayaButton(

@@ -66,7 +66,9 @@ class _SosReasonSheetState extends ConsumerState<SosReasonSheet> {
           const SizedBox(height: 4),
           Text(
             'Precisez la nature de votre urgence pour alerter le support.',
-            style: AppTextStyles.small.copyWith(color: context.colors.textSecondary),
+            style: AppTextStyles.small.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
         ],
       ),
@@ -111,7 +113,9 @@ class _SosReasonSheetState extends ConsumerState<SosReasonSheet> {
                     )
                   : const Icon(Icons.sos_rounded),
               label: Text(
-                state.isSubmitting ? 'Envoi en cours...' : 'Envoyer l\'alerte SOS',
+                state.isSubmitting
+                    ? 'Envoi en cours...'
+                    : 'Envoyer l\'alerte SOS',
                 style: AppTextStyles.body.copyWith(
                   fontWeight: FontWeight.w600,
                   color: Colors.white,
@@ -144,7 +148,9 @@ class _SosReasonSheetState extends ConsumerState<SosReasonSheet> {
         liveLocation ??
         await locationService.getCurrentPosition() ??
         await locationService.getLastKnownPosition();
-    final success = await ref.read(sosAlertControllerProvider.notifier).submit(
+    final success = await ref
+        .read(sosAlertControllerProvider.notifier)
+        .submit(
           rideId: widget.rideId,
           lat: location?.latitude,
           lng: location?.longitude,
@@ -157,7 +163,8 @@ class _SosReasonSheetState extends ConsumerState<SosReasonSheet> {
       return;
     }
 
-    final error = ref.read(sosAlertControllerProvider).errorMessage ??
+    final error =
+        ref.read(sosAlertControllerProvider).errorMessage ??
         'Impossible d\'envoyer l\'alerte SOS.';
     AppSnackBar.showError(context, error);
   }

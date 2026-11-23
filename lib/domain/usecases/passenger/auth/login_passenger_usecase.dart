@@ -8,13 +8,17 @@ import '../auth_failure_mapper.dart';
 import '../../usecase.dart';
 
 class LoginPassengerParams {
-  const LoginPassengerParams({required this.phoneNumber, required this.password});
+  const LoginPassengerParams({
+    required this.phoneNumber,
+    required this.password,
+  });
 
   final String phoneNumber;
   final String password;
 }
 
-class LoginPassengerUsecase extends UseCase<Map<String, dynamic>, LoginPassengerParams> {
+class LoginPassengerUsecase
+    extends UseCase<Map<String, dynamic>, LoginPassengerParams> {
   LoginPassengerUsecase(this._repository);
 
   final PassengerAuthRepository _repository;
@@ -24,7 +28,10 @@ class LoginPassengerUsecase extends UseCase<Map<String, dynamic>, LoginPassenger
     LoginPassengerParams params,
   ) async {
     try {
-      final response = await _repository.login(params.phoneNumber, params.password);
+      final response = await _repository.login(
+        params.phoneNumber,
+        params.password,
+      );
       return right(response);
     } catch (error) {
       return left(mapAuthException(error));

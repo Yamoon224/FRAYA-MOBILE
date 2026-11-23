@@ -43,7 +43,9 @@ class RealTimeTripCard extends StatelessWidget {
         return Container(
           padding: padding,
           decoration: BoxDecoration(
-            color: isDark ? AppColors.darkSurfaceElevated : const Color(0xFFE3F2FD),
+            color: isDark
+                ? AppColors.darkSurfaceElevated
+                : const Color(0xFFE3F2FD),
             borderRadius: BorderRadius.circular(AppTheme.radiusXl),
             border: Border.all(
               color: isDark ? AppColors.darkBorder : const Color(0xFF90CAF9),
@@ -220,7 +222,9 @@ class _TripStatItem extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: AppTextStyles.xs.copyWith(
-              color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+              color: isDark
+                  ? AppColors.darkTextSecondary
+                  : AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 8),

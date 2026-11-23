@@ -9,10 +9,7 @@ import '../../../usecases/usecase.dart';
 import '../auth/driver_auth_failure_mapper.dart';
 
 class SubmitDriverKycParams {
-  const SubmitDriverKycParams({
-    required this.userId,
-    required this.submission,
-  });
+  const SubmitDriverKycParams({required this.userId, required this.submission});
 
   final int userId;
   final DriverKycSubmission submission;

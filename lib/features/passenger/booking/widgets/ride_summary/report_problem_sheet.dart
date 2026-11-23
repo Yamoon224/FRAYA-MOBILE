@@ -125,8 +125,9 @@ class _ReportProblemSheetState extends ConsumerState<ReportProblemSheet> {
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
-              onPressed:
-                  (_selectedCategory == null || _isSubmitting) ? null : _submit,
+              onPressed: (_selectedCategory == null || _isSubmitting)
+                  ? null
+                  : _submit,
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
@@ -195,7 +196,9 @@ class _ReportProblemSheetState extends ConsumerState<ReportProblemSheet> {
       AppSnackBar.showError(context, 'Utilisateur introuvable.');
       return;
     }
-    final result = await ref.read(reportRideProblemUseCaseProvider).call(
+    final result = await ref
+        .read(reportRideProblemUseCaseProvider)
+        .call(
           ReportRideProblemParams(
             rideId: widget.rideId,
             userId: userId,

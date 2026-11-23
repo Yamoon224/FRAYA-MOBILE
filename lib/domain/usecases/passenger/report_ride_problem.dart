@@ -19,8 +19,7 @@ class ReportRideProblemParams {
   final String? description;
 }
 
-class ReportRideProblemUseCase
-    extends UseCase<bool, ReportRideProblemParams> {
+class ReportRideProblemUseCase extends UseCase<bool, ReportRideProblemParams> {
   ReportRideProblemUseCase(this._repository);
 
   final BookingRepository _repository;

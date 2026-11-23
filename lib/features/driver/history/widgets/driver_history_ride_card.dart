@@ -114,9 +114,7 @@ class DriverHistoryRideCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       _formatMoment(when),
-                      style: AppTextStyles.small.copyWith(
-                        color: textSecondary,
-                      ),
+                      style: AppTextStyles.small.copyWith(color: textSecondary),
                     ),
                   ),
                   _DriverHistoryStatusBadge(
@@ -206,11 +204,7 @@ class DriverHistoryRideCard extends StatelessWidget {
           ],
           Row(
             children: [
-              Icon(
-                Icons.near_me_outlined,
-                size: 18,
-                color: textSecondary,
-              ),
+              Icon(Icons.near_me_outlined, size: 18, color: textSecondary),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -344,9 +338,7 @@ class _PassengerFeedback extends StatelessWidget {
                   return Icon(
                     Icons.star_rounded,
                     size: 16,
-                    color: isFilled
-                        ? const Color(0xFFD4A843)
-                        : emptyStarColor,
+                    color: isFilled ? const Color(0xFFD4A843) : emptyStarColor,
                   );
                 }),
               ),
@@ -423,10 +415,7 @@ class _HistoryMetaLine extends StatelessWidget {
 }
 
 class _DriverHistoryStatusBadge extends StatelessWidget {
-  const _DriverHistoryStatusBadge({
-    required this.status,
-    required this.isDark,
-  });
+  const _DriverHistoryStatusBadge({required this.status, required this.isDark});
 
   final RideStatus status;
   final bool isDark;
@@ -435,12 +424,8 @@ class _DriverHistoryStatusBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final isCancelled = status == RideStatus.cancelled;
     final bgColor = isCancelled
-        ? (isDark
-              ? AppColors.darkSurface
-              : const Color(0xFFFDECEC))
-        : (isDark
-              ? AppColors.darkSuccessBackground
-              : const Color(0xFFF2F7E8));
+        ? (isDark ? AppColors.darkSurface : const Color(0xFFFDECEC))
+        : (isDark ? AppColors.darkSuccessBackground : const Color(0xFFF2F7E8));
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -526,7 +511,9 @@ class _BreakdownItem extends StatelessWidget {
         children: [
           Text(
             label,
-            style: AppTextStyles.xs.copyWith(color: context.colors.textSecondary),
+            style: AppTextStyles.xs.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
           const SizedBox(height: 2),
           Text(
@@ -571,11 +558,7 @@ class _RideKeyRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(
-          Icons.tag_outlined,
-          size: 14,
-          color: textSecondary,
-        ),
+        Icon(Icons.tag_outlined, size: 14, color: textSecondary),
         const SizedBox(width: 6),
         Text(
           'Réf : $keyRide',

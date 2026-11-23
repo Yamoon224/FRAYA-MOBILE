@@ -60,7 +60,10 @@ class DriverDocumentPhotoViewer extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(child: Text(document.label, style: AppTextStyles.h1)),
           IconButton(
-            icon: Icon(Icons.close_rounded, color: context.colors.textSecondary),
+            icon: Icon(
+              Icons.close_rounded,
+              color: context.colors.textSecondary,
+            ),
             onPressed: () => Navigator.of(context).pop(),
           ),
         ],
@@ -135,7 +138,9 @@ class DriverDocumentPhotoViewer extends StatelessWidget {
           Text(
             'La prévisualisation PDF\nn\'est pas disponible.',
             textAlign: TextAlign.center,
-            style: AppTextStyles.body.copyWith(color: context.colors.textSecondary),
+            style: AppTextStyles.body.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
         ],
       ),
@@ -156,7 +161,9 @@ class DriverDocumentPhotoViewer extends StatelessWidget {
           Text(
             'Impossible de charger le document',
             textAlign: TextAlign.center,
-            style: AppTextStyles.body.copyWith(color: context.colors.textSecondary),
+            style: AppTextStyles.body.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
         ],
       ),
@@ -177,7 +184,9 @@ class DriverDocumentPhotoViewer extends StatelessWidget {
           Text(
             'Aucun document disponible',
             textAlign: TextAlign.center,
-            style: AppTextStyles.body.copyWith(color: context.colors.textSecondary),
+            style: AppTextStyles.body.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
         ],
       ),

@@ -376,7 +376,9 @@ class DriverProfileScreen extends ConsumerWidget {
         content: Text(
           'Choisissez le type de documents que vous souhaitez consulter ou mettre à jour.',
           textAlign: TextAlign.center,
-          style: AppTextStyles.small.copyWith(color: context.colors.textSecondary),
+          style: AppTextStyles.small.copyWith(
+            color: context.colors.textSecondary,
+          ),
         ),
         actionsAlignment: MainAxisAlignment.center,
         actionsPadding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
@@ -388,7 +390,10 @@ class DriverProfileScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 TextButton(
-                  style: _documentChoiceButtonStyle(isPrimary: false, context: dialogContext),
+                  style: _documentChoiceButtonStyle(
+                    isPrimary: false,
+                    context: dialogContext,
+                  ),
                   onPressed: () => Navigator.of(
                     dialogContext,
                   ).pop(DriverKycUpdateDocumentGroup.vehicle),
@@ -396,7 +401,10 @@ class DriverProfileScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 10),
                 TextButton(
-                  style: _documentChoiceButtonStyle(isPrimary: true, context: dialogContext),
+                  style: _documentChoiceButtonStyle(
+                    isPrimary: true,
+                    context: dialogContext,
+                  ),
                   onPressed: () => Navigator.of(
                     dialogContext,
                   ).pop(DriverKycUpdateDocumentGroup.personal),
@@ -451,7 +459,10 @@ class DriverProfileScreen extends ConsumerWidget {
   }
 }
 
-ButtonStyle _documentChoiceButtonStyle({required bool isPrimary, required BuildContext context}) {
+ButtonStyle _documentChoiceButtonStyle({
+  required bool isPrimary,
+  required BuildContext context,
+}) {
   return TextButton.styleFrom(
     minimumSize: const Size.fromHeight(54),
     backgroundColor: isPrimary ? AppColors.primary : context.colors.surface,
@@ -494,10 +505,7 @@ class _CircleIconButton extends StatelessWidget {
         boxShadow: context.colors.isDark ? null : AppColors.shadowSm,
       ),
       child: IconButton(
-        icon: Icon(
-          icon,
-          color: context.colors.textPrimary,
-        ),
+        icon: Icon(icon, color: context.colors.textPrimary),
         onPressed: onPressed,
       ),
     );

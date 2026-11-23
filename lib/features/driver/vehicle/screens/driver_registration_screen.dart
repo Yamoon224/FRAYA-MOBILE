@@ -112,8 +112,13 @@ class _DriverRegistrationScreenState
     final kycForm = ref.watch(driverKycFormProvider);
     final vehicleForm = ref.watch(driverVehicleFormProvider);
     final gate = DriverAdminStatusGate.fromUserData(authState.userData);
-    _syncControllers(vehicleForm.brand, vehicleForm.model, vehicleForm.year,
-        vehicleForm.color, vehicleForm.licensePlate);
+    _syncControllers(
+      vehicleForm.brand,
+      vehicleForm.model,
+      vehicleForm.year,
+      vehicleForm.color,
+      vehicleForm.licensePlate,
+    );
 
     final needsKyc = gate.needsKycSubmission;
     final busy = _isSending || kycForm.isSubmitting || vehicleForm.isSubmitting;
@@ -188,7 +193,11 @@ class _DriverRegistrationScreenState
                           : 'Déjà envoyés.',
                       isComplete: driverDocsComplete,
                       child: needsKyc
-                          ? _buildDriverDocuments(kycForm.documents, kycForm.processingDocuments, busy)
+                          ? _buildDriverDocuments(
+                              kycForm.documents,
+                              kycForm.processingDocuments,
+                              busy,
+                            )
                           : Text(
                               'Vos documents de chauffeur ont bien été envoyés.',
                               style: AppTextStyles.small,

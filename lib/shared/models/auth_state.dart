@@ -1,17 +1,19 @@
-
 /// États possibles pour l'authentification.
-enum AuthStatus { idle, loading, authenticated, unauthenticated, error, wrongRole }
+enum AuthStatus {
+  idle,
+  loading,
+  authenticated,
+  unauthenticated,
+  error,
+  wrongRole,
+}
 
 class AuthState {
   final AuthStatus status;
   final String? errorMessage;
   final Map<String, dynamic>? userData;
 
-  AuthState({
-    this.status = AuthStatus.idle,
-    this.errorMessage,
-    this.userData,
-  });
+  AuthState({this.status = AuthStatus.idle, this.errorMessage, this.userData});
 
   AuthState copyWith({
     AuthStatus? status,

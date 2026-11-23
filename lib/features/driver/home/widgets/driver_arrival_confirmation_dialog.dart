@@ -8,9 +8,8 @@ import '../../../../shared/widgets/fraya_dialog.dart';
 Future<bool> showDriverArrivalConfirmationDialog(BuildContext context) async {
   final confirmed = await showDialog<bool>(
     context: context,
-    builder: (dialogContext) => _DriverArrivalConfirmationDialog(
-      dialogContext: dialogContext,
-    ),
+    builder: (dialogContext) =>
+        _DriverArrivalConfirmationDialog(dialogContext: dialogContext),
   );
   return confirmed ?? false;
 }

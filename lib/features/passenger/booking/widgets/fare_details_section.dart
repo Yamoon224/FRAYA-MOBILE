@@ -160,7 +160,9 @@ class _PriceRow extends StatelessWidget {
       children: [
         Text(
           label,
-          style: AppTextStyles.body.copyWith(color: context.colors.textSecondary),
+          style: AppTextStyles.body.copyWith(
+            color: context.colors.textSecondary,
+          ),
         ),
         Text(
           '${AppDateUtils.formatPrice(price)} FCFA',

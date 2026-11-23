@@ -76,10 +76,7 @@ class AppSettingsScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(AppTheme.spacingMd),
         children: [
           for (final section in sections) ...[
-            _SectionCard(
-              title: section.title,
-              items: section.items,
-            ),
+            _SectionCard(title: section.title, items: section.items),
             const SizedBox(height: AppTheme.spacingMd),
           ],
           ...footerWidgets,
@@ -120,12 +117,16 @@ class AppSettingsVersionCard extends ConsumerWidget {
           const SizedBox(height: 8),
           Text(
             version,
-            style: AppTextStyles.body.copyWith(color: context.colors.textSecondary),
+            style: AppTextStyles.body.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
           const SizedBox(height: 6),
           Text(
             copyright,
-            style: AppTextStyles.xs.copyWith(color: context.colors.textTertiary),
+            style: AppTextStyles.xs.copyWith(
+              color: context.colors.textTertiary,
+            ),
           ),
         ],
       ),
@@ -184,10 +185,7 @@ class AppSettingsDangerAction extends ConsumerWidget {
 }
 
 class _SectionCard extends StatelessWidget {
-  const _SectionCard({
-    required this.title,
-    required this.items,
-  });
+  const _SectionCard({required this.title, required this.items});
 
   final String title;
   final List<AppSettingsItem> items;
@@ -207,7 +205,9 @@ class _SectionCard extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
             child: Text(
               title,
-              style: AppTextStyles.body.copyWith(color: context.colors.textSecondary),
+              style: AppTextStyles.body.copyWith(
+                color: context.colors.textSecondary,
+              ),
             ),
           ),
           for (final item in items)
@@ -255,7 +255,9 @@ class _SettingTile extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                style: AppTextStyles.h4.copyWith(color: context.colors.textPrimary),
+                style: AppTextStyles.h4.copyWith(
+                  color: context.colors.textPrimary,
+                ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -265,7 +267,9 @@ class _SettingTile extends StatelessWidget {
               Flexible(
                 child: Text(
                   value!,
-                  style: AppTextStyles.body.copyWith(color: context.colors.textSecondary),
+                  style: AppTextStyles.body.copyWith(
+                    color: context.colors.textSecondary,
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.end,

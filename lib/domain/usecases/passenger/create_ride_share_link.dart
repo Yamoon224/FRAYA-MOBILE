@@ -7,10 +7,7 @@ import '../usecase.dart';
 import 'booking_failure_mapper.dart';
 
 class CreateRideShareLinkParams {
-  const CreateRideShareLinkParams({
-    required this.rideId,
-    this.expiresIn = 60,
-  });
+  const CreateRideShareLinkParams({required this.rideId, this.expiresIn = 60});
 
   final String rideId;
   final int expiresIn;

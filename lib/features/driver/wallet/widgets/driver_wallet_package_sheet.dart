@@ -122,7 +122,9 @@ class _DriverWalletPackageSheetState extends State<DriverWalletPackageSheet> {
             const SizedBox(height: 14),
             Text(
               'Paiement depuis votre wallet',
-              style: AppTextStyles.h3.copyWith(color: context.colors.textSecondary),
+              style: AppTextStyles.h3.copyWith(
+                color: context.colors.textSecondary,
+              ),
             ),
             const SizedBox(height: 12),
             _WalletBalanceDisplay(balanceText: widget.walletBalanceText),
@@ -372,7 +374,9 @@ class _InfoChip extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: AppTextStyles.small.copyWith(color: context.colors.textSecondary),
+        style: AppTextStyles.small.copyWith(
+          color: context.colors.textSecondary,
+        ),
       ),
     );
   }

@@ -99,7 +99,6 @@ class DriverRideRepositoryImpl implements DriverRideRepository {
     return _remoteDataSource.cancelRide(rideId, reason: reason);
   }
 
-
   @override
   Future<void> sendLocation({
     required String rideId,

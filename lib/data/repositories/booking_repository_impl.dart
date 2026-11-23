@@ -30,9 +30,13 @@ class BookingRepositoryImpl implements BookingRepository {
     CalculateRidePricesParams params,
   ) async {
     final response = await _remoteDataSource.calculatePrices(params);
-    logger.debug('calculateRidePrices response: success=${response['success']} dataType=${response['data']?.runtimeType} data=${response['data']}');
+    logger.debug(
+      'calculateRidePrices response: success=${response['success']} dataType=${response['data']?.runtimeType} data=${response['data']}',
+    );
     if (response['success'] != true || response['data'] == null) {
-      logger.warning('calculateRidePrices: success=${response['success']}, data=${response['data']}');
+      logger.warning(
+        'calculateRidePrices: success=${response['success']}, data=${response['data']}',
+      );
       return const {};
     }
     return _extractPricesByRange(response['data']);
@@ -72,10 +76,7 @@ class BookingRepositoryImpl implements BookingRepository {
   }
 
   @override
-  Future<ActiveRide?> getActiveRide(
-    int userId, {
-    String? rideId,
-  }) async {
+  Future<ActiveRide?> getActiveRide(int userId, {String? rideId}) async {
     final rides = await getUserRides(userId);
 
     if (rideId != null && rideId.isNotEmpty) {
@@ -209,17 +210,24 @@ class BookingRepositoryImpl implements BookingRepository {
 
   Map<String, RidePriceEstimate> _extractPricesByRange(dynamic data) {
     if (data is! Map) {
-      logger.warning('_extractPricesByRange: data is not a Map (type=${data?.runtimeType})');
+      logger.warning(
+        '_extractPricesByRange: data is not a Map (type=${data?.runtimeType})',
+      );
       return const {};
     }
 
     final outerMap = Map<String, dynamic>.from(data);
-    logger.debug('_extractPricesByRange outerMap keys: ${outerMap.keys.toList()}');
+    logger.debug(
+      '_extractPricesByRange outerMap keys: ${outerMap.keys.toList()}',
+    );
 
     // L'API peut retourner { "prices": [...] } ou { "data": { "prices": [...] } }.
-    final rawPrices = outerMap['prices'] ?? (outerMap['data'] as Map?)?['prices'];
+    final rawPrices =
+        outerMap['prices'] ?? (outerMap['data'] as Map?)?['prices'];
     if (rawPrices is! List) {
-      logger.warning('_extractPricesByRange: prices not found or not a List. outerMap=$outerMap');
+      logger.warning(
+        '_extractPricesByRange: prices not found or not a List. outerMap=$outerMap',
+      );
       return const {};
     }
 
@@ -261,7 +269,9 @@ class BookingRepositoryImpl implements BookingRepository {
     return null;
   }
 
-  Map<String, dynamic>? _findLatestActiveRide(List<Map<String, dynamic>> rides) {
+  Map<String, dynamic>? _findLatestActiveRide(
+    List<Map<String, dynamic>> rides,
+  ) {
     final activeRides = rides.where(_isActiveRide).toList();
     if (activeRides.isEmpty) {
       return null;
@@ -275,7 +285,10 @@ class BookingRepositoryImpl implements BookingRepository {
     return status != RideStatus.completed && status != RideStatus.cancelled;
   }
 
-  int _compareRideRecency(Map<String, dynamic> left, Map<String, dynamic> right) {
+  int _compareRideRecency(
+    Map<String, dynamic> left,
+    Map<String, dynamic> right,
+  ) {
     return _readRideDate(right).compareTo(_readRideDate(left));
   }
 

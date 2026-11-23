@@ -45,11 +45,7 @@ class RealtimeConnectionBanner extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           child: Row(
             children: [
-              const Icon(
-                Icons.wifi_off_rounded,
-                color: Colors.white,
-                size: 18,
-              ),
+              const Icon(Icons.wifi_off_rounded, color: Colors.white, size: 18),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(

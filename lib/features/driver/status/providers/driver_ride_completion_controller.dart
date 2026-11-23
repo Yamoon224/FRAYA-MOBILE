@@ -72,13 +72,15 @@ class DriverRideCompletionController
     final pricing = DriverRideCompletionPricing.fromRide(ride);
     state = state.copyWith(isSubmitting: true, errorMessage: null);
 
-    final success = await ref.read(driverHomeProvider.notifier).completeRide(
-      rideId: ride.rideId,
-      finalDistanceKm: ride.estimatedDistanceKm ?? 0,
-      finalDurationMin: ride.estimatedDurationMin ?? 0,
-      finalPrice: pricing.finalPrice,
-      additionnalFreeSeconds: pricing.paidWaitingSeconds,
-    );
+    final success = await ref
+        .read(driverHomeProvider.notifier)
+        .completeRide(
+          rideId: ride.rideId,
+          finalDistanceKm: ride.estimatedDistanceKm ?? 0,
+          finalDurationMin: ride.estimatedDurationMin ?? 0,
+          finalPrice: pricing.finalPrice,
+          additionnalFreeSeconds: pricing.paidWaitingSeconds,
+        );
 
     if (success) {
       if (state.rating > 0) await _submitRating(ride.rideId);
@@ -97,11 +99,13 @@ class DriverRideCompletionController
   Future<void> _submitRating(String rideId) async {
     final useCase = ref.read(driverRateRideUseCaseProvider);
     final comment = state.comment.trim();
-    await useCase(RateRideParams(
-      rideId: rideId,
-      rating: state.rating,
-      comment: comment.isEmpty ? null : comment,
-    ));
+    await useCase(
+      RateRideParams(
+        rideId: rideId,
+        rating: state.rating,
+        comment: comment.isEmpty ? null : comment,
+      ),
+    );
   }
 }
 

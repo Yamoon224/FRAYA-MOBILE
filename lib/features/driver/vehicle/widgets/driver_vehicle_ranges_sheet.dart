@@ -145,7 +145,9 @@ class DriverVehicleRangesSheet extends ConsumerWidget {
     );
     if (source == null || !context.mounted) return;
     try {
-      final document = await ref.read(driverKycDocumentPickerProvider).pick(source);
+      final document = await ref
+          .read(driverKycDocumentPickerProvider)
+          .pick(source);
       if (document != null) notifier.setPhoto(type, document);
     } catch (_) {
       // Une photo non récupérée n'interrompt pas la saisie : le chauffeur peut réessayer.

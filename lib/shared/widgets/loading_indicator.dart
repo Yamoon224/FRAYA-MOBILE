@@ -7,11 +7,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 
 class FrayaLoadingIndicator extends StatelessWidget {
-  const FrayaLoadingIndicator({
-    super.key,
-    this.message,
-    this.size = 40,
-  });
+  const FrayaLoadingIndicator({super.key, this.message, this.size = 40});
 
   final String? message;
   final double size;
@@ -45,10 +41,7 @@ class FrayaLoadingIndicator extends StatelessWidget {
 }
 
 class FrayaLoadingOverlay extends StatelessWidget {
-  const FrayaLoadingOverlay({
-    super.key,
-    this.message,
-  });
+  const FrayaLoadingOverlay({super.key, this.message});
 
   final String? message;
 
@@ -56,10 +49,7 @@ class FrayaLoadingOverlay extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       color: Colors.black26,
-      child: FrayaLoadingIndicator(
-        message: message,
-        size: 48,
-      ),
+      child: FrayaLoadingIndicator(message: message, size: 48),
     );
   }
 }

@@ -40,7 +40,9 @@ class ConfirmationActionColumn extends StatelessWidget {
           child: FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: isDanger ? AppColors.error : AppColors.primary,
-              foregroundColor: isDanger ? Colors.white : context.colors.textPrimary,
+              foregroundColor: isDanger
+                  ? Colors.white
+                  : context.colors.textPrimary,
               textStyle: AppTextStyles.button,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(AppTheme.radiusLg),

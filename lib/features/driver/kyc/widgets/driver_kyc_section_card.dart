@@ -28,18 +28,25 @@ class DriverKycSectionCard extends StatelessWidget {
         color: context.colors.surface,
         borderRadius: BorderRadius.circular(AppTheme.radiusXl),
         border: Border.all(
-          color: context.colors.isDark ? context.colors.border : Colors.transparent,
+          color: context.colors.isDark
+              ? context.colors.border
+              : Colors.transparent,
         ),
         boxShadow: context.colors.isDark ? null : AppColors.shadowSm,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: AppTextStyles.h4.copyWith(color: context.colors.textPrimary)),
+          Text(
+            title,
+            style: AppTextStyles.h4.copyWith(color: context.colors.textPrimary),
+          ),
           const SizedBox(height: 4),
           Text(
             subtitle,
-            style: AppTextStyles.small.copyWith(color: context.colors.textSecondary),
+            style: AppTextStyles.small.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
           const SizedBox(height: AppTheme.spacingMd),
           ...children,

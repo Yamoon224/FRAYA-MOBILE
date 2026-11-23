@@ -17,7 +17,9 @@ class GetRideCategoriesUseCase extends UseCase<List<RideCategory>, NoParams> {
     try {
       final categories = await _repository.getRideCategories();
       if (categories.isEmpty) {
-        return left(const ServerFailure(message: 'Aucune catégorie disponible'));
+        return left(
+          const ServerFailure(message: 'Aucune catégorie disponible'),
+        );
       }
       return right(categories);
     } catch (e) {

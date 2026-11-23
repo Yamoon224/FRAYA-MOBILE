@@ -30,7 +30,9 @@ class LocationRow extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: AppTextStyles.xs.copyWith(color: context.colors.textSecondary),
+                style: AppTextStyles.xs.copyWith(
+                  color: context.colors.textSecondary,
+                ),
               ),
               Text(
                 address,

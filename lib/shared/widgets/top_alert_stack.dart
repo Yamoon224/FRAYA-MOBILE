@@ -9,10 +9,7 @@ import '../models/top_alert_item.dart';
 import '../providers/top_alerts_provider.dart';
 
 class TopAlertsStack extends ConsumerWidget {
-  const TopAlertsStack({
-    super.key,
-    this.source,
-  });
+  const TopAlertsStack({super.key, this.source});
 
   final TopAlertSource? source;
 
@@ -21,7 +18,9 @@ class TopAlertsStack extends ConsumerWidget {
     final alerts = ref.watch(topAlertsProvider);
     final filteredAlerts = source == null
         ? alerts
-        : alerts.where((alert) => alert.source == source).toList(growable: false);
+        : alerts
+              .where((alert) => alert.source == source)
+              .toList(growable: false);
 
     if (filteredAlerts.isEmpty) {
       return const SizedBox.shrink();
@@ -68,7 +67,8 @@ class _TopAlertCard extends ConsumerWidget {
       child: Dismissible(
         key: ValueKey<String>(alert.id),
         direction: DismissDirection.horizontal,
-        onDismissed: (_) => ref.read(topAlertsProvider.notifier).dismiss(alert.id),
+        onDismissed: (_) =>
+            ref.read(topAlertsProvider.notifier).dismiss(alert.id),
         child: Material(
           color: _backgroundColor(alert.severity),
           borderRadius: BorderRadius.circular(12),

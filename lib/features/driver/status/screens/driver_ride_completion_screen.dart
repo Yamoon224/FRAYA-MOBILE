@@ -177,7 +177,9 @@ class _CompletionHeader extends StatelessWidget {
           isCompleted
               ? 'Excellent travail'
               : 'Confirmez le paiement et finalisez cette course.',
-          style: AppTextStyles.body.copyWith(color: context.colors.textSecondary),
+          style: AppTextStyles.body.copyWith(
+            color: context.colors.textSecondary,
+          ),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: AppTheme.spacingSm),
