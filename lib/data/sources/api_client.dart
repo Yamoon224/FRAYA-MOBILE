@@ -189,6 +189,12 @@ class ApiClient {
         }
         AuthSessionNotifier.instance.notifyTokenRefreshed();
         result = _RefreshTokenResult.success;
+      } else if (data is Map && _isRefreshRejectedBody(data)) {
+        // Le backend renvoie un rejet du refresh token en HTTP 201 avec
+        // {success:false, statusCode:401}. Sans ce cas, l'app gardait une session
+        // morte et rebouclait sur le refresh (toutes les requêtes en erreur).
+        result = _RefreshTokenResult.authRejected;
+        logger.warning('Refresh token rejeté par le serveur (corps 401).');
       }
     } on DioException catch (error) {
       result = _mapRefreshError(error);
@@ -206,6 +212,11 @@ class ApiClient {
       _refreshCompleter = null;
     }
     return result;
+  }
+
+  bool _isRefreshRejectedBody(Map<dynamic, dynamic> data) {
+    final status = data['statusCode'];
+    return data['success'] == false && (status == 401 || status == 403);
   }
 
   _RefreshTokenResult _mapRefreshError(DioException error) {
